@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>보영 ♥ 소정 · 행운 당첨 쿠폰</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fcfaf6;
+      --burgundy: #6b1d2a;
+      --burgundy-soft: rgba(107, 29, 42, 0.14);
+      --ink: #2e2926;
+      --muted: #7a6c66;
+      --gold: #c9a86a;
+      --line: rgba(107, 29, 42, 0.25);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--burgundy);
+      border-radius: 16px;
+      padding: 24px 20px 26px;
+      box-shadow: 0 10px 30px rgba(62, 24, 31, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .clover {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
+    .eyebrow {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    h1 {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--burgundy);
+      margin: 0 0 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .rule {
+      width: 48px;
+      height: 1px;
+      background: var(--line);
+      margin: 0 auto 12px;
+    }
+
+    .subtitle {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Scratch Ticket Area */
+    .scratch-zone {
+      margin-top: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      height: 168px;
+      border-radius: 12px;
+      border: 1px dashed var(--burgundy);
+      background: #fffdfb;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .prize-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .prize-badge {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .prize-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin: 0 0 6px;
+    }
+
+    .prize-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    canvas#scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    /* Winner Form */
+    .form-section {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--line);
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-section.show { display: block; }
+
+    .form-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--burgundy);
+      margin: 0 0 4px;
+      text-align: center;
+    }
+
+    .form-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid rgba(107, 29, 42, 0.28);
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 15px;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--burgundy);
+    }
+
+    textarea {
+      resize: none;
+      min-height: 68px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 10px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+
+    .btn-outline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      width: 100%;
+      min-height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--burgundy);
+      background: transparent;
+      color: var(--burgundy);
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background: rgba(107, 29, 42, 0.06);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .notice.show { display: block; }
+    .notice.error { background: #fdf0f0; color: #8c1d24; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .demo-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(201, 168, 106, 0.18);
+      color: #7a5c22;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="header">
+        <svg class="clover" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 32C25 22 18 14 25 9C30 5 33 10 32 18C31 10 34 5 39 9C46 14 39 22 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 32C22 25 14 18 9 25C5 30 10 33 18 32C10 31 5 34 9 39C14 46 22 39 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 32C42 25 50 18 55 25C59 30 54 33 46 32C54 31 59 34 55 39C50 46 42 39 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 32C25 42 18 50 25 55C30 59 33 54 32 46C31 54 34 59 39 55C46 50 39 42 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M31 36C29 45 26 53 22 59" stroke="#6B1D2A" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <p class="eyebrow">LUCKY COUPON · 2027.03.27</p>
+        <h1>행운 당첨 쿠폰</h1>
+        <div class="rule"></div>
+        <p class="subtitle">
+          저희 두 사람의 시작을 축하해 주셔서 감사합니다.<br />
+          감사의 마음을 담아 작은 선물을 함께 준비했습니다.
+        </p>
+        <div id="demoBadge" class="demo-pill" style="display:none;">미리보기 모드 (구글 시트 URL 연결 전)</div>
+      </div>
+
+      <div class="scratch-zone">
+        <div class="scratch-box" id="scratchBox">
+          <div class="prize-layer" id="prizeLayer">
+            <div class="prize-badge" id="prizeBadge">확인 중</div>
+            <p class="prize-title" id="prizeTitle">잠시만 기다려 주세요</p>
+            <p class="prize-desc" id="prizeDesc">행운 쿠폰을 준비하고 있습니다.</p>
+          </div>
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p class="hint" id="hintText">손가락으로 은박 영역을 문질러 긁어 주세요 ✨</p>
+      </div>
+
+      <form class="form-section" id="winnerForm">
+        <p class="form-title">당첨 정보 입력</p>
+        <p class="form-sub">기프티콘 문자 발송을 위해 아래 정보를 남겨 주세요.<br />개인정보는 발송 후 안전하게 파기됩니다.</p>
+
+        <div class="field">
+          <label for="guestName">성함 *</label>
+          <input id="guestName" type="text" placeholder="예: 홍길동" required maxlength="30" />
+        </div>
+
+        <div class="field">
+          <label for="guestPhone">휴대폰 번호 *</label>
+          <input id="guestPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" required maxlength="13" />
+        </div>
+
+        <div class="field">
+          <label for="guestMsg">축하 한마디 (선택)</label>
+          <textarea id="guestMsg" placeholder="따뜻한 한마디 남겨 주시면 큰 힘이 됩니다 ♥" maxlength="200"></textarea>
+        </div>
+
+        <button class="btn" id="submitBtn" type="submit">기프티콘 수령 정보 저장</button>
+      </form>
+
+      <div class="notice" id="noticeBox"></div>
+
+      <a class="btn-outline" href="https://moiitee.com/invite/Boyeong-Sojeong?snap=upload" target="_blank" rel="noopener">
+        📸 축하 사진 올리러 가기
+      </a>
+    </section>
+
+    <p class="footer">
+      보영 ♥ 소정 · 2027. 03. 27 성균관컨벤션<br />
+      항상 행운과 행복 모두 가득하시길 바랍니다.
+    </p>
+  </main>
+
+  <script>
+    // =========================================================
+    // [설정 구역] 여기만 수정하시면 됩니다!
+    // =========================================================
+    const CONFIG = {
+      // 구글 Apps Script 배포 후 나온 웹 앱 URL (끝이 /exec)
+      APPS_SCRIPT_URL: "여기에_구글_앱스_스크립트_URL_붙여넣기",
+      // 미리보기(URL 연결 전)에서 쓸 테스트 당첨 확률 (0.0 ~ 1.0)
+      PREVIEW_WIN_RATE: 0.35,
+      // 기기당 중복 참여 방지 키 (테스트 다시 하려면 v1 -> v2 로 변경)
+      STORAGE_KEY: "boyeong_sojeong_lucky_draw_v1",
+      PRIZE_NAME: "기프티콘 선물 당첨!",
+    };
+
+    const isDemo = !CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.includes("여기에_");
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d");
+    const box = document.getElementById("scratchBox");
+    const prizeBadge = document.getElementById("prizeBadge");
+    const prizeTitle = document.getElementById("prizeTitle");
+    const prizeDesc = document.getElementById("prizeDesc");
+    const hintText = document.getElementById("hintText");
+    const winnerForm = document.getElementById("winnerForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const noticeBox = document.getElementById("noticeBox");
+    const phoneInput = document.getElementById("guestPhone");
+
+    let drawing = false;
+    let revealed = false;
+    let drawState = null; // { status: "win" | "lose" | "sold_out", prize, deviceId }
+
+    function getDeviceId() {
+      const key = CONFIG.STORAGE_KEY + "_device";
+      let id = localStorage.getItem(key);
+      if (!id) {
+        id = "d_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem(key, id);
+      }
+      return id;
+    }
+
+    function showNotice(text, isError = false) {
+      noticeBox.textContent = text;
+      noticeBox.className = "notice show" + (isError ? " error" : "");
+    }
+
+    function renderPrize(state) {
+      if (state.status === "win") {
+        prizeBadge.textContent = "CONGRATULATIONS";
+        prizeTitle.textContent = state.prize || CONFIG.PRIZE_NAME;
+        prizeDesc.textContent = "아래에 성함과 번호를 남겨 주시면 문자로 보내드릴게요!";
+      } else if (state.status === "sold_out") {
+        prizeBadge.textContent = "THANK YOU";
+        prizeTitle.textContent = "준비된 선물이 모두 소진되었어요";
+        prizeDesc.textContent = "함께해 주셔서 진심으로 감사합니다 ♥";
+      } else {
+        prizeBadge.textContent = "THANK YOU";
+        prizeTitle.textContent = "아쉽지만 다음 기회에!";
+        prizeDesc.textContent = "귀한 걸음 해 주셔서 정말 감사합니다. 행복 가득하세요 ♥";
+      }
+    }
+
+    function paintFoil() {
+      const rect = box.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, "#d7c3a8");
+      grad.addColorStop(0.5, "#eadbc5");
+      grad.addColorStop(1, "#cbb394");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      // Subtle polka sparkle
+      ctx.fillStyle = "rgba(107, 29, 42, 0.08)";
+      for (let i = 0; i < 40; i++) {
+        ctx.beginPath();
+        ctx.arc(Math.random() * rect.width, Math.random() * rect.height, Math.random() * 2.5 + 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#6b1d2a";
+      ctx.font = "500 16px 'Noto Serif KR', serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("여기를 문질러 주세요", rect.width / 2, rect.height / 2 - 8);
+
+      ctx.fillStyle = "rgba(107, 29, 42, 0.72)";
+      ctx.font = "400 12px 'Noto Sans KR', sans-serif";
+      ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 16);
+    }
+
+    function clearCanvas() {
+      canvas.style.transition = "opacity 0.35s ease";
+      canvas.style.opacity = "0";
+      setTimeout(() => { canvas.style.display = "none"; }, 360);
+    }
+
+    function onReveal() {
+      if (revealed) return;
+      revealed = true;
+      clearCanvas();
+      hintText.textContent = "참여가 완료되었습니다.";
+      if (drawState && drawState.status === "win" && !drawState.submitted) {
+        winnerForm.classList.add("show");
+      }
+      localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(drawState));
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - rect.left, y: t.clientY - rect.top };
+    }
+
+    function scratchAt(x, y) {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function checkProgress() {
+      if (revealed) return;
+      const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      const step = 32;
+      let total = 0;
+      for (let i = 3; i < img.length; i += 4 * step) {
+        total++;
+        if (img[i] < 128) cleared++;
+      }
+      if (total > 0 && cleared / total > 0.38) {
+        onReveal();
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      if (revealed) return;
+      drawing = true;
+      const p = getPos(e);
+      scratchAt(p.x, p.y);
+      checkProgress();
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!drawing || revealed) return;
+      const p = getPos(e);
+      scratchAt(p.x, p.y);
+    });
+    window.addEventListener("pointerup", () => {
+      if (!drawing) return;
+      drawing = false;
+      checkProgress();
+    });
+
+    // Phone auto-hyphen
+    phoneInput.addEventListener("input", () => {
+      const d = phoneInput.value.replace(/\D/g, "").slice(0, 11);
+      if (d.length <= 3) phoneInput.value = d;
+      else if (d.length <= 7) phoneInput.value = d.slice(0, 3) + "-" + d.slice(3);
+      else phoneInput.value = d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    });
+
+    // Form submit -> Google Apps Script
+    winnerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const phone = phoneInput.value.replace(/\D/g, "");
+      const message = document.getElementById("guestMsg").value.trim();
+
+      if (!name) return showNotice("성함을 입력해 주세요.", true);
+      if (phone.length < 10) return showNotice("휴대폰 번호를 정확히 입력해 주세요.", true);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "저장 중...";
+
+      if (isDemo) {
+        drawState.submitted = true;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(drawState));
+        winnerForm.classList.remove("show");
+        showNotice("미리보기 저장 완료! (실제 저장은 구글 시트 URL 연결 후 작동해요)");
+        return;
+      }
+
+      try {
+        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "claim",
+            deviceId: drawState.deviceId,
+            name,
+            phone: phoneInput.value,
+            message,
+            prize: drawState.prize || CONFIG.PRIZE_NAME,
+          }),
+        });
+        const data = await res.json();
+        if (data.ok) {
+          drawState.submitted = true;
+          localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(drawState));
+          winnerForm.classList.remove("show");
+          showNotice("저장 완료되었습니다! 식 끝나고 문자로 기프티콘을 보내드릴게요 ♥");
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "기프티콘 수령 정보 저장";
+          showNotice(data.message || "이미 참여하셨거나 저장에 실패했습니다.", true);
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "기프티콘 수령 정보 저장";
+        showNotice("일시적인 오류가 발생했어요. 잠시 후 다시 눌러 주세요.", true);
+      }
+    });
+
+    async function init() {
+      if (isDemo) document.getElementById("demoBadge").style.display = "inline-block";
+
+      const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
+      if (saved) {
+        drawState = JSON.parse(saved);
+        revealed = true;
+        renderPrize(drawState);
+        canvas.style.display = "none";
+        hintText.textContent = "이미 참여하신 기기입니다.";
+        if (drawState.status === "win" && !drawState.submitted) {
+          winnerForm.classList.add("show");
+        } else if (drawState.submitted) {
+          showNotice("수령 정보가 정상 저장되었습니다! 식 후 문자로 보내드릴게요 ♥");
+        }
+        return;
+      }
+
+      const deviceId = getDeviceId();
+      if (isDemo) {
+        const won = Math.random() < CONFIG.PREVIEW_WIN_RATE;
+        drawState = { status: won ? "win" : "lose", prize: CONFIG.PRIZE_NAME, deviceId, submitted: false };
+      } else {
+        try {
+          const res = await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=draw&deviceId=${encodeURIComponent(deviceId)}`);
+          const data = await res.json();
+          drawState = {
+            status: data.status || "lose",
+            prize: data.prize || CONFIG.PRIZE_NAME,
+            deviceId,
+            submitted: false,
+          };
+        } catch (err) {
+          drawState = { status: "lose", prize: CONFIG.PRIZE_NAME, deviceId, submitted: false };
+        }
+      }
+
+      renderPrize(drawState);
+      paintFoil();
+    }
+
+    init();
+  </script>
+</body>
+</html>
