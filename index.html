@@ -6,13 +6,15 @@
   <title>보영 ♥ 소정 · 행운 당첨 쿠폰</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f6f1e8;
       --paper: #fcfaf6;
       --burgundy: #6b1d2a;
-      --burgundy-soft: rgba(107, 29, 42, 0.14);
+      --burgundy-soft: rgba(107, 29, 42, 0.08);
+      --clover-green: #2f7d47;
+      --clover-fill: #d8efd8;
       --ink: #2e2926;
       --muted: #7a6c66;
       --gold: #c9a86a;
@@ -33,7 +35,7 @@
     body {
       display: flex;
       justify-content: center;
-      padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
     }
 
     .wrap {
@@ -41,7 +43,7 @@
       max-width: 430px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
@@ -70,8 +72,8 @@
     }
 
     .clover {
-      width: 28px;
-      height: 28px;
+      width: 34px;
+      height: 34px;
       margin: 0 auto 8px;
       display: block;
     }
@@ -79,18 +81,27 @@
     .eyebrow {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: 11px;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.22em;
       color: var(--muted);
       margin: 0 0 6px;
     }
 
     h1 {
       font-family: "Noto Serif KR", Georgia, serif;
-      font-size: 26px;
-      font-weight: 500;
+      font-size: 25px;
+      font-weight: 600;
       color: var(--burgundy);
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .quote {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 12.5px;
+      color: var(--burgundy);
+      font-weight: 500;
       margin: 0 0 10px;
-      letter-spacing: 0.04em;
+      word-break: keep-all;
     }
 
     .rule {
@@ -102,15 +113,40 @@
 
     .subtitle {
       font-family: "Noto Serif KR", Georgia, serif;
-      font-size: 13.5px;
+      font-size: 13px;
       line-height: 1.65;
       color: var(--muted);
       margin: 0;
+      word-break: keep-all;
     }
+
+    .demo-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(201, 168, 106, 0.2);
+      color: #7a5c22;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .player-badge {
+      display: none;
+      margin: 14px auto 0;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--burgundy-soft);
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .player-badge.show { display: block; }
 
     /* Scratch Ticket Area */
     .scratch-zone {
-      margin-top: 20px;
+      margin-top: 16px;
       position: relative;
       z-index: 1;
     }
@@ -118,7 +154,7 @@
     .scratch-box {
       position: relative;
       width: 100%;
-      height: 168px;
+      min-height: 256px;
       border-radius: 12px;
       border: 1px dashed var(--burgundy);
       background: #fffdfb;
@@ -134,23 +170,30 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 18px;
       text-align: center;
+      gap: 6px;
     }
 
     .prize-badge {
       font-size: 11px;
       letter-spacing: 0.16em;
       color: var(--muted);
-      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .prize-emoji {
+      font-size: 38px;
+      line-height: 1.1;
     }
 
     .prize-title {
       font-family: "Noto Serif KR", Georgia, serif;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 600;
       color: var(--burgundy);
-      margin: 0 0 6px;
+      margin: 0;
+      word-break: keep-all;
     }
 
     .prize-desc {
@@ -158,6 +201,7 @@
       line-height: 1.5;
       color: var(--ink);
       margin: 0;
+      word-break: keep-all;
     }
 
     canvas#scratchCanvas {
@@ -168,6 +212,103 @@
       cursor: pointer;
     }
 
+    /* Entry Gate (before scratch) */
+    .entry-gate {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: rgba(252, 250, 246, 0.97);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px;
+      gap: 9px;
+      transition: opacity 0.22s ease;
+    }
+    .entry-gate.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .entry-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      text-align: center;
+      margin: 0;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid rgba(107, 29, 42, 0.28);
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--burgundy); }
+
+    .entry-tip {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--burgundy);
+      background: var(--burgundy-soft);
+      border-radius: 8px;
+      padding: 7px 9px;
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    .entry-error {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #9e1c24;
+      background: #fdf0f0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    .entry-error.show { display: block; }
+
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: default; }
+
+    .btn-recheck {
+      display: none;
+      width: 100%;
+      min-height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      background: rgba(201, 168, 106, 0.16);
+      color: #7a5c22;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-recheck.show { display: block; }
+
     .hint {
       text-align: center;
       font-size: 12px;
@@ -175,85 +316,45 @@
       margin: 10px 0 0;
     }
 
-    /* Winner Form */
-    .form-section {
+    .notice {
       display: none;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--line);
+      margin-top: 12px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      background: rgba(107, 29, 42, 0.06);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      text-align: center;
+      word-break: keep-all;
+      position: relative;
+      z-index: 1;
+    }
+    .notice.show { display: block; }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
       position: relative;
       z-index: 1;
     }
 
-    .form-section.show { display: block; }
-
-    .form-title {
-      font-family: "Noto Serif KR", Georgia, serif;
-      font-size: 15px;
+    .btn-save {
+      display: none;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--clover-green);
+      background: rgba(47, 125, 71, 0.08);
+      color: var(--clover-green);
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--burgundy);
-      margin: 0 0 4px;
-      text-align: center;
-    }
-
-    .form-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      text-align: center;
-      margin: 0 0 14px;
-      line-height: 1.5;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
-    input, textarea {
-      width: 100%;
-      border: 1px solid rgba(107, 29, 42, 0.28);
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 12px 13px;
-      font-size: 15px;
-      color: var(--ink);
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--burgundy);
-    }
-
-    textarea {
-      resize: none;
-      min-height: 68px;
-    }
-
-    .btn {
-      width: 100%;
-      min-height: 48px;
-      border: none;
-      border-radius: 10px;
-      background: var(--burgundy);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 500;
       font-family: inherit;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
     }
-
-    .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.55; cursor: default; }
+    .btn-save.show { display: block; }
 
     .btn-outline {
       display: flex;
@@ -268,39 +369,94 @@
       color: var(--burgundy);
       font-size: 14px;
       font-weight: 500;
-      margin-top: 10px;
     }
 
-    .notice {
-      display: none;
-      margin-top: 12px;
-      padding: 12px 13px;
-      border-radius: 10px;
-      background: rgba(107, 29, 42, 0.06);
-      font-size: 13px;
-      line-height: 1.55;
+    .privacy-note {
+      background: rgba(252, 250, 246, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 11.8px;
+      line-height: 1.62;
+      color: #5c4f49;
+      word-break: keep-all;
+    }
+    .privacy-note-title {
+      font-weight: 700;
       color: var(--ink);
-      text-align: center;
+      margin-bottom: 6px;
+      font-size: 12.2px;
     }
-
-    .notice.show { display: block; }
-    .notice.error { background: #fdf0f0; color: #8c1d24; }
+    .privacy-note ul {
+      margin: 0;
+      padding-left: 15px;
+    }
+    .privacy-note li {
+      margin-bottom: 3px;
+    }
 
     .footer {
       text-align: center;
       font-size: 12px;
       color: var(--muted);
       line-height: 1.6;
+      margin: 0;
     }
 
-    .demo-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(201, 168, 106, 0.18);
-      color: #7a5c22;
-      font-size: 11px;
+    /* Win Modal */
+    .win-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 18, 16, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .win-modal.open { display: flex; }
+    .win-modal-card {
+      width: 100%;
+      max-width: 350px;
+      background: var(--paper);
+      border: 1.5px solid var(--burgundy);
+      border-radius: 18px;
+      padding: 26px 20px 20px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
+    }
+    .win-modal-emoji { font-size: 40px; margin-bottom: 6px; }
+    .win-modal-title {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 18.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      line-height: 1.4;
+      white-space: pre-line;
+      margin: 0 0 12px;
+      word-break: keep-all;
+    }
+    .win-modal-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-line;
+      margin: 0 0 12px;
+      word-break: keep-all;
+    }
+    .win-modal-sign {
+      font-family: "Noto Serif KR", Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .win-modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
   </style>
 </head>
@@ -308,180 +464,299 @@
   <main class="wrap">
     <section class="card">
       <div class="header">
+        <!-- 초록 네잎클로버 -->
         <svg class="clover" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M32 32C25 22 18 14 25 9C30 5 33 10 32 18C31 10 34 5 39 9C46 14 39 22 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M32 32C22 25 14 18 9 25C5 30 10 33 18 32C10 31 5 34 9 39C14 46 22 39 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M32 32C42 25 50 18 55 25C59 30 54 33 46 32C54 31 59 34 55 39C50 46 42 39 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M32 32C25 42 18 50 25 55C30 59 33 54 32 46C31 54 34 59 39 55C46 50 39 42 32 32Z" stroke="#6B1D2A" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M31 36C29 45 26 53 22 59" stroke="#6B1D2A" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M32 32C25 22 18 14 25 9C30 5 33 10 32 18C31 10 34 5 39 9C46 14 39 22 32 32Z" fill="#77B982" stroke="#2F7D47" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 32C22 25 14 18 9 25C5 30 10 33 18 32C10 31 5 34 9 39C14 46 22 39 32 32Z" fill="#88C492" stroke="#2F7D47" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 32C42 25 50 18 55 25C59 30 54 33 46 32C54 31 59 34 55 39C50 46 42 39 32 32Z" fill="#88C492" stroke="#2F7D47" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M32 32C25 42 18 50 25 55C30 59 33 54 32 46C31 54 34 59 39 55C46 50 39 42 32 32Z" fill="#6FB27B" stroke="#2F7D47" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M31 36C29 45 26 53 22 59" stroke="#2F7D47" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
-        <p class="eyebrow">LUCKY COUPON · 2027.03.27</p>
+        <p class="eyebrow">2027. 03. 27 · S &amp; B WEDDING</p>
         <h1>행운 당첨 쿠폰</h1>
+        <p class="quote">“닮으면 잘 산다는 그 소문, 직접 증명해 보이겠습니다”</p>
         <div class="rule"></div>
         <p class="subtitle">
           저희 두 사람의 시작을 축하해 주셔서 감사합니다.<br />
-          감사의 마음을 담아 작은 선물을 함께 준비했습니다.
+          성함과 연락처를 입력하고 행운 티켓을 살살 긁어보세요!
         </p>
         <div id="demoBadge" class="demo-pill" style="display:none;">미리보기 모드 (구글 시트 URL 연결 전)</div>
+        <div id="playerBadge" class="player-badge"></div>
       </div>
 
       <div class="scratch-zone">
         <div class="scratch-box" id="scratchBox">
           <div class="prize-layer" id="prizeLayer">
-            <div class="prize-badge" id="prizeBadge">확인 중</div>
+            <div class="prize-badge" id="prizeBadge">READY</div>
+            <div class="prize-emoji" id="prizeEmoji">🍀</div>
             <p class="prize-title" id="prizeTitle">잠시만 기다려 주세요</p>
             <p class="prize-desc" id="prizeDesc">행운 쿠폰을 준비하고 있습니다.</p>
           </div>
           <canvas id="scratchCanvas"></canvas>
+
+          <form class="entry-gate" id="entryGate" autocomplete="off">
+            <p class="entry-title">💌 하객 정보를 입력해 주세요</p>
+            <input id="guestName" type="text" placeholder="성함" maxlength="20" required />
+            <input id="guestPhone" type="tel" inputmode="numeric" placeholder="휴대폰 번호 (예: 010-1234-5678)" maxlength="13" required />
+            <div class="entry-tip">*기재하신 번호로 경품이 발송될 예정이니<br />입력 시 재확인 부탁드립니다!</div>
+            <div class="entry-error" id="entryError"></div>
+            <button class="btn" id="startBtn" type="submit">확인하고 행운 긁기</button>
+            <button class="btn-recheck" id="recheckBtn" type="button">🎫 내 참여 결과 다시 보기</button>
+          </form>
         </div>
-        <p class="hint" id="hintText">손가락으로 은박 영역을 문질러 긁어 주세요 ✨</p>
+        <p class="hint" id="hintText">정보 입력 후 은박 영역을 손가락으로 살살 긁어주세요</p>
       </div>
-
-      <form class="form-section" id="winnerForm">
-        <p class="form-title">당첨 정보 입력</p>
-        <p class="form-sub">기프티콘 문자 발송을 위해 아래 정보를 남겨 주세요.<br />개인정보는 발송 후 안전하게 파기됩니다.</p>
-
-        <div class="field">
-          <label for="guestName">성함 *</label>
-          <input id="guestName" type="text" placeholder="예: 홍길동" required maxlength="30" />
-        </div>
-
-        <div class="field">
-          <label for="guestPhone">휴대폰 번호 *</label>
-          <input id="guestPhone" type="tel" inputmode="numeric" placeholder="010-0000-0000" required maxlength="13" />
-        </div>
-
-        <div class="field">
-          <label for="guestMsg">축하 한마디 (선택)</label>
-          <textarea id="guestMsg" placeholder="따뜻한 한마디 남겨 주시면 큰 힘이 됩니다 ♥" maxlength="200"></textarea>
-        </div>
-
-        <button class="btn" id="submitBtn" type="submit">기프티콘 수령 정보 저장</button>
-      </form>
 
       <div class="notice" id="noticeBox"></div>
 
-      <a class="btn-outline" href="https://moiitee.com/invite/Boyeong-Sojeong?snap=upload" target="_blank" rel="noopener">
-        📸 축하 사진 올리러 가기
-      </a>
+      <div class="actions">
+        <button class="btn-save" id="saveTicketBtn" type="button">📥 당첨 티켓 이미지 저장</button>
+        <a class="btn-outline" href="https://moiitee.com/invite/Boyeong-Sojeong?snap=upload" target="_blank" rel="noopener">
+          📸 축하 사진 올리기
+        </a>
+      </div>
     </section>
 
+    <div class="privacy-note">
+      <div class="privacy-note-title">📋 이벤트 참여 유의사항 및 개인정보 안내</div>
+      <ul>
+        <li>본 이벤트는 1인(휴대폰 번호 기준) 1회만 참여 가능하며, 부정한 방법이나 중복 참여 시 당첨이 취소될 수 있습니다.</li>
+        <li>당첨 경품은 예식일 기준 14일 이내에 기재해 주신 연락처로 순차 발송될 예정이며, 연락처 오기재로 인한 오발송·미수령 시 재발송이 어렵습니다.</li>
+        <li>경품은 사정에 따라 동등한 가치의 다른 상품으로 변경될 수 있으며, 현금 교환 및 타인 양도·환불은 불가합니다.</li>
+        <li>수집된 개인정보(성함, 연락처)는 경품 추첨 및 발송 목적 외에는 절대 사용하지 않으며, 경품 발송 완료 후 안전하게 일괄 파기될 예정입니다.</li>
+      </ul>
+    </div>
+
     <p class="footer">
-      보영 ♥ 소정 · 2027. 03. 27 성균관컨벤션<br />
+      성균관컨벤션 · 오늘 함께해 주셔서 진심으로 감사드립니다 💐<br />
       항상 행운과 행복 모두 가득하시길 바랍니다.
     </p>
   </main>
 
+  <div class="win-modal" id="winModal">
+    <div class="win-modal-card">
+      <div class="win-modal-emoji" id="winModalEmoji">🎉</div>
+      <p class="win-modal-title" id="winModalTitle"></p>
+      <p class="win-modal-body">당첨되신 상품은 기재하신 번호로 발송 예정입니다.
+다시 한번 귀한 걸음 해주시어 감사합니다!
+예쁘게 잘 살겠습니다. :)</p>
+      <p class="win-modal-sign">- 신랑 정보영, 신부 박소정 드림 -</p>
+      <div class="win-modal-actions">
+        <button class="btn-save show" id="winModalSave" type="button">📥 당첨 티켓 이미지 저장</button>
+        <button class="btn" id="winModalClose" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================
-    // [설정 구역] 여기만 수정하시면 됩니다!
+    // [설정 구역] 구글 Apps Script 배포 후 /exec URL만 넣으면 끝!
     // =========================================================
     const CONFIG = {
-      // 구글 Apps Script 배포 후 나온 웹 앱 URL (끝이 /exec)
       APPS_SCRIPT_URL: "여기에_구글_앱스_스크립트_URL_붙여넣기",
-      // 미리보기(URL 연결 전)에서 쓸 테스트 당첨 확률 (0.0 ~ 1.0)
       PREVIEW_WIN_RATE: 0.35,
-      // 기기당 중복 참여 방지 키 (테스트 다시 하려면 v1 -> v2 로 변경)
-      STORAGE_KEY: "boyeong_sojeong_lucky_draw_v1",
+      STORAGE_KEY: "boyeong_sojeong_lucky_draw_v2",
       PRIZE_NAME: "기프티콘 선물 당첨!",
     };
 
     const isDemo = !CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.includes("여기에_");
     const canvas = document.getElementById("scratchCanvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     const box = document.getElementById("scratchBox");
+    const entryGate = document.getElementById("entryGate");
+    const nameInput = document.getElementById("guestName");
+    const phoneInput = document.getElementById("guestPhone");
+    const entryError = document.getElementById("entryError");
+    const startBtn = document.getElementById("startBtn");
+    const recheckBtn = document.getElementById("recheckBtn");
+    const playerBadge = document.getElementById("playerBadge");
     const prizeBadge = document.getElementById("prizeBadge");
+    const prizeEmoji = document.getElementById("prizeEmoji");
     const prizeTitle = document.getElementById("prizeTitle");
     const prizeDesc = document.getElementById("prizeDesc");
     const hintText = document.getElementById("hintText");
-    const winnerForm = document.getElementById("winnerForm");
-    const submitBtn = document.getElementById("submitBtn");
     const noticeBox = document.getElementById("noticeBox");
-    const phoneInput = document.getElementById("guestPhone");
+    const saveTicketBtn = document.getElementById("saveTicketBtn");
+    const winModal = document.getElementById("winModal");
+    const winModalEmoji = document.getElementById("winModalEmoji");
+    const winModalTitle = document.getElementById("winModalTitle");
+    const winModalSave = document.getElementById("winModalSave");
+    const winModalClose = document.getElementById("winModalClose");
 
     let drawing = false;
     let revealed = false;
-    let drawState = null; // { status: "win" | "lose" | "sold_out", prize, deviceId }
+    let currentRecord = null; // { name, phone, phoneNorm, status: 'win'|'lose'|'sold_out', prize }
 
-    function getDeviceId() {
-      const key = CONFIG.STORAGE_KEY + "_device";
-      let id = localStorage.getItem(key);
-      if (!id) {
-        id = "d_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
-        localStorage.setItem(key, id);
+    function normalizePhone(val) {
+      return String(val || "").replace(/\D/g, "");
+    }
+
+    function formatPhone(val) {
+      const d = normalizePhone(val).slice(0, 11);
+      if (d.length <= 3) return d;
+      if (d.length <= 7) return d.slice(0, 3) + "-" + d.slice(3);
+      if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+      return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    }
+
+    function loadLocalRecords() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
       }
-      return id;
     }
 
-    function showNotice(text, isError = false) {
-      noticeBox.textContent = text;
-      noticeBox.className = "notice show" + (isError ? " error" : "");
+    function saveLocalRecord(rec) {
+      try {
+        const all = loadLocalRecords();
+        all[rec.phoneNorm] = rec;
+        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(all));
+      } catch (_) {}
     }
 
-    function renderPrize(state) {
-      if (state.status === "win") {
+    function showError(msg) {
+      entryError.textContent = msg;
+      entryError.classList.add("show");
+    }
+
+    function showNotice(msg) {
+      noticeBox.textContent = msg;
+      noticeBox.classList.add("show");
+    }
+
+    function renderPrize(rec) {
+      if (rec.status === "win") {
         prizeBadge.textContent = "CONGRATULATIONS";
-        prizeTitle.textContent = state.prize || CONFIG.PRIZE_NAME;
-        prizeDesc.textContent = "아래에 성함과 번호를 남겨 주시면 문자로 보내드릴게요!";
-      } else if (state.status === "sold_out") {
+        prizeEmoji.textContent = "🎉";
+        prizeTitle.textContent = rec.prize || CONFIG.PRIZE_NAME;
+        prizeDesc.textContent = "당첨되신 상품은 기재하신 번호로 순차 발송됩니다!";
+      } else if (rec.status === "sold_out") {
         prizeBadge.textContent = "THANK YOU";
+        prizeEmoji.textContent = "💐";
         prizeTitle.textContent = "준비된 선물이 모두 소진되었어요";
-        prizeDesc.textContent = "함께해 주셔서 진심으로 감사합니다 ♥";
+        prizeDesc.textContent = "귀한 걸음 해 주셔서 진심으로 감사합니다.";
       } else {
         prizeBadge.textContent = "THANK YOU";
+        prizeEmoji.textContent = "🍀";
         prizeTitle.textContent = "아쉽지만 다음 기회에!";
-        prizeDesc.textContent = "귀한 걸음 해 주셔서 정말 감사합니다. 행복 가득하세요 ♥";
+        prizeDesc.textContent = "오늘 함께해 주셔서 진심으로 감사합니다. 행복 가득하세요 ♥";
       }
     }
 
     function paintFoil() {
       const rect = box.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
       grad.addColorStop(0, "#d7c3a8");
       grad.addColorStop(0.5, "#eadbc5");
       grad.addColorStop(1, "#cbb394");
+      ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // Subtle polka sparkle
       ctx.fillStyle = "rgba(107, 29, 42, 0.08)";
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < 42; i++) {
         ctx.beginPath();
         ctx.arc(Math.random() * rect.width, Math.random() * rect.height, Math.random() * 2.5 + 1, 0, Math.PI * 2);
         ctx.fill();
       }
 
       ctx.fillStyle = "#6b1d2a";
-      ctx.font = "500 16px 'Noto Serif KR', serif";
+      ctx.font = "600 17px 'Noto Serif KR', serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("여기를 문질러 주세요", rect.width / 2, rect.height / 2 - 8);
+      ctx.fillText("손가락으로 살살 긁어보세요", rect.width / 2, rect.height / 2 - 10);
 
       ctx.fillStyle = "rgba(107, 29, 42, 0.72)";
       ctx.font = "400 12px 'Noto Sans KR', sans-serif";
       ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 16);
     }
 
-    function clearCanvas() {
+    function openWinModal(rec) {
+      winModalEmoji.textContent = "🎉";
+      winModalTitle.textContent = `축하드립니다!\n${rec.prize || CONFIG.PRIZE_NAME}`;
+      winModal.classList.add("open");
+    }
+
+    function downloadTicketImage() {
+      if (!currentRecord) return;
+      const c = document.createElement("canvas");
+      c.width = 900;
+      c.height = 1080;
+      const g = c.getContext("2d");
+
+      g.fillStyle = "#f6f1e8";
+      g.fillRect(0, 0, 900, 1080);
+
+      g.fillStyle = "#fcfaf6";
+      g.strokeStyle = "#6b1d2a";
+      g.lineWidth = 4;
+      g.beginPath();
+      g.roundRect(56, 60, 788, 960, 36);
+      g.fill();
+      g.stroke();
+
+      g.textAlign = "center";
+      g.fillStyle = "#7a6c66";
+      g.font = "600 24px 'Noto Serif KR', serif";
+      g.fillText("2027. 03. 27 · S & B WEDDING", 450, 160);
+
+      g.fillStyle = "#6b1d2a";
+      g.font = "700 46px 'Noto Serif KR', serif";
+      g.fillText("행운 당첨 쿠폰", 450, 235);
+
+      g.font = "110px sans-serif";
+      g.fillText("🎉", 450, 395);
+
+      g.fillStyle = "#6b1d2a";
+      g.font = "700 40px 'Noto Serif KR', serif";
+      g.fillText(currentRecord.prize || CONFIG.PRIZE_NAME, 450, 495);
+
+      g.fillStyle = "#7a6c66";
+      g.font = "600 28px 'Noto Sans KR', sans-serif";
+      g.fillText(`${currentRecord.name} 님 (${currentRecord.phone})`, 450, 565);
+
+      g.fillStyle = "#2e2926";
+      g.font = "500 25px 'Noto Sans KR', sans-serif";
+      g.fillText("당첨되신 상품은 예식일 기준 14일 이내에", 450, 680);
+      g.fillText("기재하신 연락처로 순차 발송 예정입니다.", 450, 725);
+      g.fillText("다시 한번 귀한 걸음 해주시어 감사합니다!", 450, 790);
+      g.fillText("예쁘게 잘 살겠습니다. :)", 450, 835);
+
+      g.fillStyle = "#6b1d2a";
+      g.font = "600 26px 'Noto Serif KR', serif";
+      g.fillText("- 신랑 정보영, 신부 박소정 드림 -", 450, 930);
+
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = `웨딩럭키드로우_${currentRecord.name}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function revealAll(fromRecheck = false) {
+      if (revealed && !fromRecheck) return;
+      revealed = true;
       canvas.style.transition = "opacity 0.35s ease";
       canvas.style.opacity = "0";
       setTimeout(() => { canvas.style.display = "none"; }, 360);
-    }
+      hintText.textContent = fromRecheck ? "이미 참여하신 번호의 결과입니다." : "참여가 완료되었습니다.";
 
-    function onReveal() {
-      if (revealed) return;
-      revealed = true;
-      clearCanvas();
-      hintText.textContent = "참여가 완료되었습니다.";
-      if (drawState && drawState.status === "win" && !drawState.submitted) {
-        winnerForm.classList.add("show");
+      if (currentRecord.status === "win") {
+        saveTicketBtn.classList.add("show");
+        showNotice(`${currentRecord.name} 님 (${currentRecord.phone}) · 당첨되신 상품은 예식일 기준 14일 이내에 문자로 순차 발송될 예정이에요!`);
+        if (!fromRecheck) setTimeout(() => openWinModal(currentRecord), 320);
+      } else {
+        showNotice(`${currentRecord.name} 님 · 오늘 함께해 주셔서 진심으로 감사드립니다 💐`);
       }
-      localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(drawState));
     }
 
     function getPos(e) {
@@ -493,27 +768,24 @@
     function scratchAt(x, y) {
       ctx.globalCompositeOperation = "destination-out";
       ctx.beginPath();
-      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.arc(x, y, 26, 0, Math.PI * 2);
       ctx.fill();
     }
 
     function checkProgress() {
-      if (revealed) return;
+      if (revealed || !currentRecord) return;
       const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
-      const step = 32;
       let total = 0;
-      for (let i = 3; i < img.length; i += 4 * step) {
+      for (let i = 3; i < img.length; i += 128) {
         total++;
         if (img[i] < 128) cleared++;
       }
-      if (total > 0 && cleared / total > 0.38) {
-        onReveal();
-      }
+      if (total > 0 && cleared / total > 0.25) revealAll(false);
     }
 
     canvas.addEventListener("pointerdown", (e) => {
-      if (revealed) return;
+      if (revealed || !currentRecord) return;
       drawing = true;
       const p = getPos(e);
       scratchAt(p.x, p.y);
@@ -530,108 +802,123 @@
       checkProgress();
     });
 
-    // Phone auto-hyphen
     phoneInput.addEventListener("input", () => {
-      const d = phoneInput.value.replace(/\D/g, "").slice(0, 11);
-      if (d.length <= 3) phoneInput.value = d;
-      else if (d.length <= 7) phoneInput.value = d.slice(0, 3) + "-" + d.slice(3);
-      else phoneInput.value = d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+      phoneInput.value = formatPhone(phoneInput.value);
+      entryError.classList.remove("show");
+      recheckBtn.classList.remove("show");
+    });
+    nameInput.addEventListener("input", () => {
+      entryError.classList.remove("show");
+      recheckBtn.classList.remove("show");
     });
 
-    // Form submit -> Google Apps Script
-    winnerForm.addEventListener("submit", async (e) => {
+    saveTicketBtn.addEventListener("click", downloadTicketImage);
+    winModalSave.addEventListener("click", downloadTicketImage);
+    winModalClose.addEventListener("click", () => winModal.classList.remove("open"));
+    winModal.addEventListener("click", (e) => {
+      if (e.target === winModal) winModal.classList.remove("open");
+    });
+
+    recheckBtn.addEventListener("click", () => {
+      if (!currentRecord) return;
+      entryGate.classList.add("hidden");
+      playerBadge.textContent = `${currentRecord.name} 님`;
+      playerBadge.classList.add("show");
+      renderPrize(currentRecord);
+      revealAll(true);
+    });
+
+    entryGate.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("guestName").value.trim();
-      const phone = phoneInput.value.replace(/\D/g, "");
-      const message = document.getElementById("guestMsg").value.trim();
+      const name = nameInput.value.trim();
+      const phoneDigits = normalizePhone(phoneInput.value);
+      const phoneFormatted = formatPhone(phoneDigits);
 
-      if (!name) return showNotice("성함을 입력해 주세요.", true);
-      if (phone.length < 10) return showNotice("휴대폰 번호를 정확히 입력해 주세요.", true);
+      if (!name) return showError("성함을 입력해 주세요.");
+      if (phoneDigits.length < 10 || phoneDigits.length > 11 || !phoneDigits.startsWith("01")) {
+        return showError("올바른 휴대폰 번호(10~11자리)를 입력해 주세요.");
+      }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = "저장 중...";
-
-      if (isDemo) {
-        drawState.submitted = true;
-        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(drawState));
-        winnerForm.classList.remove("show");
-        showNotice("미리보기 저장 완료! (실제 저장은 구글 시트 URL 연결 후 작동해요)");
+      // 1차 중복 체크 (현재 기기 저장 내역)
+      const localAll = loadLocalRecords();
+      if (localAll[phoneDigits]) {
+        currentRecord = localAll[phoneDigits];
+        const label = currentRecord.status === "win" ? (currentRecord.prize || CONFIG.PRIZE_NAME) : "참여 완료";
+        showError(`이미 참여하신 번호예요! (${currentRecord.name} 님 · ${label})`);
+        recheckBtn.classList.add("show");
         return;
       }
 
-      try {
-        const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "claim",
-            deviceId: drawState.deviceId,
-            name,
-            phone: phoneInput.value,
-            message,
-            prize: drawState.prize || CONFIG.PRIZE_NAME,
-          }),
-        });
-        const data = await res.json();
-        if (data.ok) {
-          drawState.submitted = true;
-          localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(drawState));
-          winnerForm.classList.remove("show");
-          showNotice("저장 완료되었습니다! 식 끝나고 문자로 기프티콘을 보내드릴게요 ♥");
-        } else {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "기프티콘 수령 정보 저장";
-          showNotice(data.message || "이미 참여하셨거나 저장에 실패했습니다.", true);
-        }
-      } catch (err) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "기프티콘 수령 정보 저장";
-        showNotice("일시적인 오류가 발생했어요. 잠시 후 다시 눌러 주세요.", true);
-      }
-    });
+      startBtn.disabled = true;
+      startBtn.textContent = "확인 중...";
 
-    async function init() {
-      if (isDemo) document.getElementById("demoBadge").style.display = "inline-block";
-
-      const saved = localStorage.getItem(CONFIG.STORAGE_KEY);
-      if (saved) {
-        drawState = JSON.parse(saved);
-        revealed = true;
-        renderPrize(drawState);
-        canvas.style.display = "none";
-        hintText.textContent = "이미 참여하신 기기입니다.";
-        if (drawState.status === "win" && !drawState.submitted) {
-          winnerForm.classList.add("show");
-        } else if (drawState.submitted) {
-          showNotice("수령 정보가 정상 저장되었습니다! 식 후 문자로 보내드릴게요 ♥");
-        }
-        return;
-      }
-
-      const deviceId = getDeviceId();
+      let rec = null;
       if (isDemo) {
         const won = Math.random() < CONFIG.PREVIEW_WIN_RATE;
-        drawState = { status: won ? "win" : "lose", prize: CONFIG.PRIZE_NAME, deviceId, submitted: false };
+        rec = { name, phone: phoneFormatted, phoneNorm: phoneDigits, status: won ? "win" : "lose", prize: won ? CONFIG.PRIZE_NAME : "" };
+        saveLocalRecord(rec);
       } else {
         try {
-          const res = await fetch(`${CONFIG.APPS_SCRIPT_URL}?action=draw&deviceId=${encodeURIComponent(deviceId)}`);
+          // 2차 서버 중복 체크 + 추첨 + 기록 (휴대폰 번호 기준)
+          const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "enter",
+              name,
+              phone: phoneFormatted,
+            }),
+          });
           const data = await res.json();
-          drawState = {
+          if (data.duplicate) {
+            currentRecord = {
+              name: data.name || name,
+              phone: phoneFormatted,
+              phoneNorm: phoneDigits,
+              status: data.status || "lose",
+              prize: data.prize || CONFIG.PRIZE_NAME,
+            };
+            saveLocalRecord(currentRecord);
+            const label = currentRecord.status === "win" ? (currentRecord.prize || CONFIG.PRIZE_NAME) : "참여 완료";
+            showError(`이미 참여하신 번호예요! (${currentRecord.name} 님 · ${label})`);
+            recheckBtn.classList.add("show");
+            startBtn.disabled = false;
+            startBtn.textContent = "확인하고 행운 긁기";
+            return;
+          }
+          if (!data.ok) {
+            showError(data.message || "참여 처리 중 오류가 발생했어요. 다시 시도해 주세요.");
+            startBtn.disabled = false;
+            startBtn.textContent = "확인하고 행운 긁기";
+            return;
+          }
+          rec = {
+            name,
+            phone: phoneFormatted,
+            phoneNorm: phoneDigits,
             status: data.status || "lose",
             prize: data.prize || CONFIG.PRIZE_NAME,
-            deviceId,
-            submitted: false,
           };
-        } catch (err) {
-          drawState = { status: "lose", prize: CONFIG.PRIZE_NAME, deviceId, submitted: false };
+          saveLocalRecord(rec);
+        } catch (_) {
+          showError("일시적인 네트워크 오류예요. 잠시 후 다시 눌러 주세요.");
+          startBtn.disabled = false;
+          startBtn.textContent = "확인하고 행운 긁기";
+          return;
         }
       }
 
-      renderPrize(drawState);
+      currentRecord = rec;
+      playerBadge.textContent = `${name} 님`;
+      playerBadge.classList.add("show");
+      renderPrize(rec);
       paintFoil();
-    }
+      entryGate.classList.add("hidden");
+      hintText.textContent = "손가락으로 은박 영역을 살살 긁어주세요";
+    });
 
-    init();
+    if (isDemo) document.getElementById("demoBadge").style.display = "inline-block";
+    paintFoil();
   </script>
 </body>
 </html>
