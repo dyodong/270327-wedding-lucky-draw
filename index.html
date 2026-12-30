@@ -1126,13 +1126,35 @@
       if (hintText) hintText.textContent = "복권을 긁어주세요!";
     });
 
+    // 테스트 초기화 지원 (?reset=1 접속 시 이 기기의 참여 기록 즉시 삭제)
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get("reset") === "1") {
+        localStorage.removeItem(CONFIG.STORAGE_KEY);
+        localStorage.removeItem(LAST_KEY);
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      }
+    } catch (_) {}
+
     if (isDemo) document.getElementById("demoBadge").style.display = "inline-block";
     paintFoil();
 
-    // 재방문 시 이 기기에 저장된 마지막 참여 결과 자동 복원
+    // 재방문 시 이 기기에 저장된 당첨/참여 기록 확인
     try {
       const lastPhone = localStorage.getItem(LAST_KEY);
       const localAll = loadLocalRecords();
+      const savedWin = (lastPhone && localAll[lastPhone] && localAll[lastPhone].status === "win")
+        ? localAll[lastPhone]
+        : Object.values(localAll).find(r => r && r.status === "win");
+
+      // 정보 입력 전에도 기기에 당첨 로그가 남아있으면 다시보기 버튼 즉시 노출
+      if (savedWin) {
+        currentRecord = savedWin;
+        saveTicketBtn.classList.add("show");
+      }
+
       if (lastPhone && localAll[lastPhone]) {
         currentRecord = localAll[lastPhone];
         entryGate.classList.add("hidden");
