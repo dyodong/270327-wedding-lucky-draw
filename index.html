@@ -81,9 +81,11 @@
     .eyebrow {
       font-family: "Noto Serif KR", Georgia, serif;
       font-size: 11px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.08em;
+      line-height: 1.55;
       color: var(--muted);
-      margin: 0 0 6px;
+      margin: 0 0 8px;
+      word-break: keep-all;
     }
 
     h1 {
@@ -472,7 +474,7 @@
           <path d="M32 32C25 42 18 50 25 55C30 59 33 54 32 46C31 54 34 59 39 55C46 50 39 42 32 32Z" fill="#6FB27B" stroke="#2F7D47" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M31 36C29 45 26 53 22 59" stroke="#2F7D47" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
-        <p class="eyebrow">2027. 03. 27 · S &amp; B WEDDING</p>
+        <p class="eyebrow">2027. 03. 27<br />Bo Yeong ♥ So Jeong · Wedding Lucky Draw Event</p>
         <h1>행운 당첨 쿠폰</h1>
         <p class="quote">“닮으면 잘 산다는 그 소문, 직접 증명해 보이겠습니다”</p>
         <div class="rule"></div>
@@ -706,7 +708,9 @@
       g.textAlign = "center";
       g.fillStyle = "#7a6c66";
       g.font = "600 24px 'Noto Serif KR', serif";
-      g.fillText("2027. 03. 27 · S & B WEDDING", 450, 160);
+      g.fillText("2027. 03. 27 · Bo Yeong ♥ So Jeong", 450, 152);
+      g.font = "500 18px 'Noto Serif KR', serif";
+      g.fillText("Wedding Lucky Draw Event", 450, 182);
 
       g.fillStyle = "#6b1d2a";
       g.font = "700 46px 'Noto Serif KR', serif";
