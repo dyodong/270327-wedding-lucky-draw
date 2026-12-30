@@ -557,7 +557,7 @@
       <div class="notice" id="noticeBox"></div>
 
       <div class="actions">
-        <button class="btn-save" id="saveTicketBtn" type="button">📥 당첨 티켓 이미지 저장</button>
+        <button class="btn-save" id="saveTicketBtn" type="button">🎉 경품 당첨 이미지 다시보기</button>
         <a class="btn-outline" href="https://moiitee.com/invite/Boyeong-Sojeong?snap=upload" target="_blank" rel="noopener">
           📸 결혼식 사진, 영상 올리기
         </a>
@@ -956,7 +956,9 @@
       recheckBtn.classList.remove("show");
     });
 
-    saveTicketBtn.addEventListener("click", downloadTicketImage);
+    saveTicketBtn.addEventListener("click", () => {
+      if (currentRecord && currentRecord.status === "win") openWinModal(currentRecord);
+    });
     winModalSave.addEventListener("click", downloadTicketImage);
     winModalClose.addEventListener("click", () => winModal.classList.remove("open"));
     winModal.addEventListener("click", (e) => {
