@@ -471,7 +471,7 @@
       width: 210px;
       max-width: 62%;
       height: auto;
-      margin: 22px auto 0;
+      margin: 18px auto 6px;
       opacity: 0.92;
     }
 
@@ -553,9 +553,9 @@
         <h1>행운 당첨 쿠폰 스크래치 이벤트</h1>
         <div class="rule"></div>
         <p class="subtitle">
-          <span class="subtitle-lead">귀한 발걸음으로 저희의 새로운 시작을<br />함께 축하해주셔서 감사합니다!</span>
+          <span class="subtitle-lead">귀한 발걸음으로 저희의 새로운 시작을<br />함께 축하해 주셔서 감사합니다!</span>
           감사의 마음으로 작은 보답을 준비했습니다.<br />
-          지금 바로 당첨 스크래치를 긁어보세요!
+          지금 바로 당첨 스크래치를 긁어 보세요!
         </p>
         <div id="demoBadge" class="demo-pill" style="display:none;">미리보기 모드 (구글 시트 URL 연결 전)</div>
         <div id="playerBadge" class="player-badge"></div>
@@ -573,7 +573,7 @@
           <canvas id="scratchCanvas"></canvas>
 
           <form class="entry-gate" id="entryGate" autocomplete="off">
-            <p class="entry-title">💌 참여 정보를 입력해주세요!</p>
+            <p class="entry-title">💌 참여 정보를 입력해 주세요!</p>
             <input id="guestName" type="text" placeholder="성함" maxlength="20" required />
             <input id="guestPhone" type="tel" inputmode="numeric" placeholder="휴대폰 번호 (예: 010-1234-5678)" maxlength="13" required />
             <div class="entry-tip">*입력하신 성함과 번호로 경품이 발송될 예정이오니<br />신중히 작성 부탁드립니다. (중복 참여 불가)</div>
@@ -587,7 +587,7 @@
       <div class="notice" id="noticeBox"></div>
 
       <div class="actions">
-        <button class="btn-save" id="saveTicketBtn" type="button">🎉 경품 당첨 이미지 다시보기</button>
+        <button class="btn-save" id="saveTicketBtn" type="button">🎉 경품 당첨 이미지 다시 보기</button>
         <a class="btn-outline" href="https://moiitee.com/invite/Boyeong-Sojeong?snap=upload" target="_blank" rel="noopener">
           📸 결혼식 사진, 영상 올리기
         </a>
@@ -604,11 +604,12 @@
       </ul>
     </div>
 
+    <img class="footer-illust" src="footer-birds.png" alt="" />
+
     <p class="footer">
       다시 한번 감사드리며, 예쁘게 잘 살겠습니다.<br />
       항상 가정에 평안과 행복 가득하시길 바랍니다.
       <span class="footer-sign-wrap"><span class="footer-sign">신랑 정보영 · 신부 박소정 드림.</span></span>
-      <img class="footer-illust" src="footer-birds.png" alt="" />
     </p>
   </main>
 
@@ -618,7 +619,7 @@
     <div class="win-modal-card">
       <div class="win-modal-emoji" id="winModalEmoji">🎉</div>
       <p class="win-modal-title" id="winModalTitle"></p>
-      <p class="win-modal-body">당첨 상품은 기재해주신 번호로 일괄 발송 예정입니다.
+      <p class="win-modal-body">당첨 상품은 기재해 주신 번호로 일괄 발송 예정입니다.
 다시 한번 감사드리며, 예쁘게 잘 살겠습니다.</p>
       <p class="win-modal-sign">신랑 정보영 · 신부 박소정 드림.</p>
       <div class="win-modal-actions">
@@ -777,7 +778,7 @@
         prizeBadge.textContent = "CONGRATULATIONS";
         prizeEmoji.textContent = "🎉";
         prizeTitle.textContent = rec.prize || CONFIG.PRIZE_NAME;
-        prizeDesc.innerHTML = "당첨 상품은 기재해주신 번호로<br />일괄 발송 예정입니다.";
+        prizeDesc.innerHTML = "당첨 상품은 기재해 주신 번호로<br />일괄 발송 예정입니다.";
       } else if (rec.status === "sold_out") {
         prizeBadge.textContent = "THANK YOU";
         prizeEmoji.textContent = "💐";
@@ -787,7 +788,7 @@
         prizeBadge.textContent = "THANK YOU";
         prizeEmoji.innerHTML = '<img class="thank-you-illust" src="thank-you-illust.png" alt="감사한 마음을 담은 꽃다발과 강아지 일러스트" />';
         prizeTitle.innerHTML = "아쉽지만 경품 대신<br />감사한 마음을 듬뿍 전합니다!";
-        prizeDesc.innerHTML = "축하해주셔서 진심으로 감사드립니다.<br />행복 가득하세요! ♥";
+        prizeDesc.innerHTML = "축하해 주셔서 진심으로 감사드립니다.<br />행복 가득하세요! ♥";
       }
     }
 
@@ -905,7 +906,7 @@
       ctx.font = "800 20px 'Pretendard', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("복권을 긁어주세요!", rect.width / 2, rect.height / 2 + 26);
+      ctx.fillText("복권을 긁어 주세요!", rect.width / 2, rect.height / 2 + 26);
 
       ctx.fillStyle = "rgba(92, 23, 35, 0.78)";
       ctx.font = "600 16.5px 'Pretendard', sans-serif";
@@ -966,7 +967,7 @@
       g.fillStyle = "#2e2926";
       g.font = "500 25px 'Pretendard', sans-serif";
       g.fillText("당첨을 축하드립니다!", 450, 680);
-      g.fillText("당첨 상품은 기재해주신 번호로 일괄 발송 예정입니다.", 450, 728);
+      g.fillText("당첨 상품은 기재해 주신 번호로 일괄 발송 예정입니다.", 450, 728);
       g.fillText("다시 한번 감사드리며, 예쁘게 잘 살겠습니다.", 450, 792);
       g.fillText("항상 가정에 평안과 행복 가득하시길 바랍니다.", 450, 836);
 
@@ -1161,7 +1162,7 @@
       renderPrize(rec);
       paintFoil();
       entryGate.classList.add("hidden");
-      if (hintText) hintText.textContent = "복권을 긁어주세요!";
+      if (hintText) hintText.textContent = "복권을 긁어 주세요!";
     });
 
     // 테스트 초기화 지원 (?reset=1 접속 시 이 기기의 참여 기록 즉시 삭제)
