@@ -183,13 +183,18 @@
     .scratch-box {
       position: relative;
       width: 100%;
-      min-height: 365px;
+      min-height: 270px;
       border-radius: 12px;
       border: 1px dashed var(--burgundy);
       background: #fffdfb;
       overflow: hidden;
       user-select: none;
       touch-action: pan-y;
+    }
+
+    .scratch-box.is-win,
+    .scratch-box.is-lose {
+      min-height: 365px;
     }
 
     .scratch-box.is-win {
@@ -608,10 +613,14 @@
     .win-modal-card {
       width: 100%;
       max-width: 350px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       background: var(--paper);
       border: 1.5px solid var(--burgundy);
       border-radius: 18px;
-      padding: 26px 20px 20px;
+      padding: 26px 20px 22px;
       text-align: center;
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.32);
     }
