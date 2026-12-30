@@ -174,7 +174,7 @@
     .scratch-box {
       position: relative;
       width: 100%;
-      min-height: 268px;
+      min-height: 304px;
       border-radius: 12px;
       border: 1px dashed var(--burgundy);
       background: #fffdfb;
@@ -186,30 +186,34 @@
     .prize-layer {
       position: absolute;
       inset: 0;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 20px 18px;
       text-align: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .prize-badge {
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 0.16em;
       color: var(--muted);
       font-weight: 600;
     }
 
     .prize-emoji {
-      font-size: 38px;
+      font-size: 46px;
       line-height: 1.1;
     }
 
     .prize-title {
       font-family: "Pretendard", sans-serif;
-      font-size: 21px;
+      font-size: 25px;
+      line-height: 1.35;
       font-weight: 700;
       color: var(--burgundy);
       margin: 0;
@@ -217,17 +221,17 @@
     }
 
     .thank-you-illust {
-      width: 112px;
+      width: 134px;
       height: auto;
       display: block;
       margin: 4px auto 6px;
     }
 
     .prize-desc {
-      font-size: 13px;
-      line-height: 1.78;
+      font-size: 15.5px;
+      line-height: 1.72;
       color: var(--ink);
-      margin: 8px 0 0;
+      margin: 6px 0 0;
       word-break: keep-all;
     }
 
@@ -346,13 +350,14 @@
     .notice {
       display: none;
       margin-top: 12px;
-      padding: 12px 13px;
+      padding: 14px 14px;
       border-radius: 10px;
       background: rgba(107, 29, 42, 0.06);
-      font-size: 17px;
-      line-height: 1.55;
+      font-size: 15px;
+      line-height: 1.6;
       color: var(--ink);
       text-align: center;
+      white-space: pre-line;
       word-break: keep-all;
       position: relative;
       z-index: 1;
@@ -760,7 +765,7 @@
       } else {
         prizeBadge.textContent = "THANK YOU";
         prizeEmoji.innerHTML = '<img class="thank-you-illust" src="thank-you-illust.png" alt="감사한 마음을 담은 꽃다발과 강아지 일러스트" />';
-        prizeTitle.textContent = "아쉽지만 경품 대신 감사한 마음을 듬뿍 전합니다!";
+        prizeTitle.innerHTML = "아쉽지만 경품 대신<br />감사한 마음을 듬뿍 전합니다!";
         prizeDesc.innerHTML = "축하해주셔서 진심으로 감사드립니다.<br />행복 가득하세요! ♥";
       }
     }
@@ -966,7 +971,10 @@
 
       if (currentRecord.status === "win") {
         saveTicketBtn.classList.add("show");
-        showNotice(`${currentRecord.name} 님 (${currentRecord.phone}) · 당첨 상품은 기재해주신 번호로 일괄 발송 예정입니다.`);
+        const digits = String(currentRecord.phoneNorm || currentRecord.phone || "").replace(/\D/g, "");
+        const last4 = digits.slice(-4);
+        const nameLabel = last4 ? `${currentRecord.name}(${last4}) 님` : `${currentRecord.name} 님`;
+        showNotice(`${nameLabel}\n\n당첨 경품은 기재해주신 번호로 일괄 발송 예정입니다.`);
         if (!fromRecheck) setTimeout(() => openWinModal(currentRecord), 320);
       } else {
         noticeBox.classList.remove("show");
