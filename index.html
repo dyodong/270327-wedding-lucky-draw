@@ -589,7 +589,7 @@
     <div class="privacy-note">
       <div class="privacy-note-title">✅ 이벤트 유의사항 안내</div>
       <ul>
-        <li>본 이벤트는 1인(휴대폰 번호 기준) 1회만 참여 가능하며, 부정한 방법이나 중복 참여 시 당첨이 취소될 수 있습니다.</li>
+        <li>본 이벤트는 1인 1회(휴대폰 번호 기준)만 참여 가능하며, 부정한 방법이나 중복 참여 시 당첨이 취소될 수 있습니다.</li>
         <li>당첨 경품은 예식일 기준 14일 이내에 기재해 주신 연락처로 순차 발송될 예정이며, 연락처 오기재로 인한 오발송·미수령 시 재발송이 어렵습니다.</li>
         <li>경품은 사정에 따라 동등한 가치의 다른 상품으로 변경될 수 있으며, 현금 교환 및 타인 양도·환불은 불가합니다.</li>
         <li>수집된 개인정보(성함, 연락처)는 경품 추첨 및 발송 목적 외에는 절대 사용하지 않으며, 경품 발송 완료 후 안전하게 일괄 파기될 예정입니다.</li>
@@ -768,7 +768,7 @@
         prizeBadge.textContent = "CONGRATULATIONS";
         prizeEmoji.textContent = "🎉";
         prizeTitle.textContent = rec.prize || CONFIG.PRIZE_NAME;
-        prizeDesc.textContent = "당첨 상품은 기재해주신 번호로 일괄 발송 예정입니다.";
+        prizeDesc.innerHTML = "당첨 상품은 기재해주신 번호로<br />일괄 발송 예정입니다.";
       } else if (rec.status === "sold_out") {
         prizeBadge.textContent = "THANK YOU";
         prizeEmoji.textContent = "💐";
@@ -983,10 +983,8 @@
 
       if (currentRecord.status === "win") {
         saveTicketBtn.classList.add("show");
-        const digits = String(currentRecord.phoneNorm || currentRecord.phone || "").replace(/\D/g, "");
-        const last4 = digits.slice(-4);
-        const nameLabel = last4 ? `${currentRecord.name}(${last4}) 님` : `${currentRecord.name} 님`;
-        showNotice(`${nameLabel}\n\n당첨 경품은 기재해주신 번호로 일괄 발송 예정입니다.`);
+        noticeBox.classList.remove("show");
+        noticeBox.textContent = "";
         if (!fromRecheck) setTimeout(() => openWinModal(currentRecord), 320);
       } else {
         noticeBox.classList.remove("show");
