@@ -96,7 +96,7 @@
 
     h1 {
       font-family: "Pretendard", sans-serif;
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 700;
       color: var(--burgundy);
       margin: 0 0 12px;
@@ -105,7 +105,7 @@
 
     .quote {
       font-family: "Pretendard", sans-serif;
-      font-size: 17.5px;
+      font-size: 16.5px;
       color: var(--burgundy);
       font-weight: 500;
       margin: 0 0 12px;
@@ -121,8 +121,8 @@
 
     .subtitle {
       font-family: "Pretendard", sans-serif;
-      font-size: 18px;
-      line-height: 1.6;
+      font-size: 13px;
+      line-height: 1.65;
       color: var(--muted);
       margin: 0;
       word-break: keep-all;
@@ -262,12 +262,12 @@
     input:focus { border-color: var(--burgundy); }
 
     .entry-tip {
-      font-size: 16px;
-      line-height: 1.48;
+      font-size: 13px;
+      line-height: 1.5;
       color: var(--burgundy);
       background: var(--burgundy-soft);
       border-radius: 8px;
-      padding: 9px 10px;
+      padding: 8px 10px;
       text-align: center;
       word-break: keep-all;
     }
@@ -319,7 +319,7 @@
 
     .hint {
       text-align: center;
-      font-size: 16.5px;
+      font-size: 13.5px;
       color: var(--muted);
       margin: 10px 0 0;
     }
@@ -383,8 +383,8 @@
       background: rgba(252, 250, 246, 0.92);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 16px 18px;
-      font-size: 16px;
+      padding: 14px 16px;
+      font-size: 10.5px;
       line-height: 1.65;
       color: #5c4f49;
       word-break: keep-all;
@@ -392,8 +392,8 @@
     .privacy-note-title {
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 8px;
-      font-size: 17px;
+      margin-bottom: 6px;
+      font-size: 14px;
     }
     .privacy-note ul {
       margin: 0;
@@ -405,10 +405,17 @@
 
     .footer {
       text-align: center;
-      font-size: 16.5px;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.7;
       margin: 0;
+      word-break: keep-all;
+    }
+    .footer-sign {
+      display: block;
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--burgundy);
     }
 
     /* Win Modal */
@@ -480,13 +487,14 @@
           <path d="M32 32C25 42 18 50 25 55C30 59 33 54 32 46C31 54 34 59 39 55C46 50 39 42 32 32Z" fill="#6FB27B" stroke="#2F7D47" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M31 36C29 45 26 53 22 59" stroke="#2F7D47" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
-        <p class="eyebrow">2027. 03. 27 &nbsp;Bo Yeong ♥ So Jeong Wedding Day<span class="eyebrow-event">Lucky Draw Event</span></p>
+        <p class="eyebrow">2027. 03. 27 &nbsp;Bo Yeong ♥ So Jeong<span class="eyebrow-event">Wedding Lucky Draw Event</span></p>
         <h1>행운 당첨 쿠폰</h1>
         <p class="quote">“닮으면 잘 산다는 그 소문, 직접 증명해 보이겠습니다”</p>
         <div class="rule"></div>
         <p class="subtitle">
-          저희 두 사람의 시작을 축하해 주셔서 감사합니다.<br />
-          성함과 연락처를 입력하고 행운 티켓을 살살 긁어보세요!
+          귀한 발걸음으로 저희 둘의 시작을 축하해주시어 감사합니다.<br />
+          성함과 연락처를 입력 하신 후,<br />
+          스크래치를 긁어 당첨을 확인 해보세요!
         </p>
         <div id="demoBadge" class="demo-pill" style="display:none;">미리보기 모드 (구글 시트 URL 연결 전)</div>
         <div id="playerBadge" class="player-badge"></div>
@@ -503,16 +511,16 @@
           <canvas id="scratchCanvas"></canvas>
 
           <form class="entry-gate" id="entryGate" autocomplete="off">
-            <p class="entry-title">💌 하객 정보를 입력해 주세요</p>
+            <p class="entry-title">💌 아래에 참여 정보를 입력해주세요.</p>
             <input id="guestName" type="text" placeholder="성함" maxlength="20" required />
             <input id="guestPhone" type="tel" inputmode="numeric" placeholder="휴대폰 번호 (예: 010-1234-5678)" maxlength="13" required />
-            <div class="entry-tip">*기재하신 번호로 경품이 발송될 예정이니<br />입력 시 재확인 부탁드립니다!</div>
+            <div class="entry-tip">*입력하신 성함과 번호로 경품이 발송될 예정이오니<br />신중히 작성 부탁드립니다. (중복 참여 불가)</div>
             <div class="entry-error" id="entryError"></div>
             <button class="btn" id="startBtn" type="submit">확인하고 행운 긁기</button>
             <button class="btn-recheck" id="recheckBtn" type="button">🎫 내 참여 결과 다시 보기</button>
           </form>
         </div>
-        <p class="hint" id="hintText">정보 입력 후 은박 영역을 손가락으로 살살 긁어주세요</p>
+        <p class="hint" id="hintText">손가락으로 터치하여 긁어주세요!</p>
       </div>
 
       <div class="notice" id="noticeBox"></div>
@@ -520,13 +528,13 @@
       <div class="actions">
         <button class="btn-save" id="saveTicketBtn" type="button">📥 당첨 티켓 이미지 저장</button>
         <a class="btn-outline" href="https://moiitee.com/invite/Boyeong-Sojeong?snap=upload" target="_blank" rel="noopener">
-          📸 축하 사진 올리기
+          📸 결혼식 사진, 영상 올리기
         </a>
       </div>
     </section>
 
     <div class="privacy-note">
-      <div class="privacy-note-title">📋 이벤트 참여 유의사항 및 개인정보 안내</div>
+      <div class="privacy-note-title">📋 이벤트 유의사항 안내</div>
       <ul>
         <li>본 이벤트는 1인(휴대폰 번호 기준) 1회만 참여 가능하며, 부정한 방법이나 중복 참여 시 당첨이 취소될 수 있습니다.</li>
         <li>당첨 경품은 예식일 기준 14일 이내에 기재해 주신 연락처로 순차 발송될 예정이며, 연락처 오기재로 인한 오발송·미수령 시 재발송이 어렵습니다.</li>
@@ -536,8 +544,9 @@
     </div>
 
     <p class="footer">
-      성균관컨벤션 · 오늘 함께해 주셔서 진심으로 감사드립니다 💐<br />
-      항상 행운과 행복 모두 가득하시길 바랍니다.
+      다시 한번 감사드리며, 예쁘게 잘 살겠습니다.<br />
+      항상 가정에 평안과 행복 가득하시길 바랍니다.
+      <span class="footer-sign">신랑 정보영 · 신부 박소정 드림.</span>
     </p>
   </main>
 
@@ -545,10 +554,9 @@
     <div class="win-modal-card">
       <div class="win-modal-emoji" id="winModalEmoji">🎉</div>
       <p class="win-modal-title" id="winModalTitle"></p>
-      <p class="win-modal-body">당첨되신 상품은 기재하신 번호로 발송 예정입니다.
-다시 한번 귀한 걸음 해주시어 감사합니다!
-예쁘게 잘 살겠습니다. :)</p>
-      <p class="win-modal-sign">- 신랑 정보영, 신부 박소정 드림 -</p>
+      <p class="win-modal-body">경품은 입력하신 번호로 일괄 발송될 예정입니다.
+다시 한번 감사드리며, 예쁘게 잘 살겠습니다.</p>
+      <p class="win-modal-sign">신랑 정보영 · 신부 박소정 드림.</p>
       <div class="win-modal-actions">
         <button class="btn-save show" id="winModalSave" type="button">📥 당첨 티켓 이미지 저장</button>
         <button class="btn" id="winModalClose" type="button">확인</button>
@@ -564,7 +572,7 @@
       APPS_SCRIPT_URL: "여기에_구글_앱스_스크립트_URL_붙여넣기",
       PREVIEW_WIN_RATE: 0.35,
       STORAGE_KEY: "boyeong_sojeong_lucky_draw_v2",
-      PRIZE_NAME: "기프티콘 선물 당첨!",
+      PRIZE_NAME: "기프티콘 선물",
     };
 
     const isDemo = !CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.includes("여기에_");
@@ -677,19 +685,20 @@
       }
 
       ctx.fillStyle = "#6b1d2a";
-      ctx.font = "600 17px 'Pretendard', sans-serif";
+      ctx.font = "600 14px 'Pretendard', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("손가락으로 살살 긁어보세요", rect.width / 2, rect.height / 2 - 10);
+      ctx.fillText("손가락으로 터치하여 긁어주세요!", rect.width / 2, rect.height / 2 - 8);
 
       ctx.fillStyle = "rgba(107, 29, 42, 0.72)";
-      ctx.font = "400 12px 'Pretendard', sans-serif";
+      ctx.font = "400 11.5px 'Pretendard', sans-serif";
       ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 16);
     }
 
     function openWinModal(rec) {
       winModalEmoji.textContent = "🎉";
-      winModalTitle.textContent = `축하드립니다!\n${rec.prize || CONFIG.PRIZE_NAME}`;
+      const prizeLabel = (rec.prize || CONFIG.PRIZE_NAME).replace(/\s*당첨!?$/, "");
+      winModalTitle.textContent = `당첨 축하드립니다!\n“${prizeLabel} 당첨!”`;
       winModal.classList.add("open");
     }
 
@@ -714,21 +723,22 @@
       g.textAlign = "center";
       g.fillStyle = "#7a6c66";
       g.font = "600 22px 'Pretendard', sans-serif";
-      g.fillText("2027. 03. 27  Bo Yeong ♥ So Jeong Wedding Day", 450, 146);
+      g.fillText("2027. 03. 27  Bo Yeong ♥ So Jeong", 450, 146);
       g.fillStyle = "#6b1d2a";
       g.font = "700 24px 'Pretendard', sans-serif";
-      g.fillText("Lucky Draw Event", 450, 186);
+      g.fillText("Wedding Lucky Draw Event", 450, 186);
 
       g.fillStyle = "#6b1d2a";
-      g.font = "700 46px 'Pretendard', sans-serif";
-      g.fillText("행운 당첨 쿠폰", 450, 235);
+      g.font = "700 42px 'Pretendard', sans-serif";
+      g.fillText("행운 당첨 쿠폰", 450, 238);
 
       g.font = "110px sans-serif";
       g.fillText("🎉", 450, 395);
 
+      const ticketPrize = (currentRecord.prize || CONFIG.PRIZE_NAME).replace(/\s*당첨!?$/, "");
       g.fillStyle = "#6b1d2a";
-      g.font = "700 40px 'Pretendard', sans-serif";
-      g.fillText(currentRecord.prize || CONFIG.PRIZE_NAME, 450, 495);
+      g.font = "700 38px 'Pretendard', sans-serif";
+      g.fillText(`“${ticketPrize} 당첨!”`, 450, 495);
 
       g.fillStyle = "#7a6c66";
       g.font = "600 28px 'Pretendard', sans-serif";
@@ -736,14 +746,14 @@
 
       g.fillStyle = "#2e2926";
       g.font = "500 25px 'Pretendard', sans-serif";
-      g.fillText("당첨되신 상품은 예식일 기준 14일 이내에", 450, 680);
-      g.fillText("기재하신 연락처로 순차 발송 예정입니다.", 450, 725);
-      g.fillText("다시 한번 귀한 걸음 해주시어 감사합니다!", 450, 790);
-      g.fillText("예쁘게 잘 살겠습니다. :)", 450, 835);
+      g.fillText("당첨 축하드립니다!", 450, 680);
+      g.fillText("경품은 입력하신 번호로 일괄 발송될 예정입니다.", 450, 728);
+      g.fillText("다시 한번 감사드리며, 예쁘게 잘 살겠습니다.", 450, 792);
+      g.fillText("항상 가정에 평안과 행복 가득하시길 바랍니다.", 450, 836);
 
       g.fillStyle = "#6b1d2a";
-      g.font = "600 26px 'Pretendard', sans-serif";
-      g.fillText("- 신랑 정보영, 신부 박소정 드림 -", 450, 930);
+      g.font = "700 26px 'Pretendard', sans-serif";
+      g.fillText("신랑 정보영 · 신부 박소정 드림.", 450, 930);
 
       const a = document.createElement("a");
       a.href = c.toDataURL("image/png");
@@ -925,7 +935,7 @@
       renderPrize(rec);
       paintFoil();
       entryGate.classList.add("hidden");
-      hintText.textContent = "손가락으로 은박 영역을 살살 긁어주세요";
+      hintText.textContent = "손가락으로 터치하여 긁어주세요!";
     });
 
     if (isDemo) document.getElementById("demoBadge").style.display = "inline-block";
