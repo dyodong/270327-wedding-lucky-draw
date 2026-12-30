@@ -295,7 +295,7 @@
     input:focus { border-color: var(--burgundy); }
 
     .entry-tip {
-      font-size: 13px;
+      font-size: 11px;
       line-height: 1.5;
       color: var(--burgundy);
       background: var(--burgundy-soft);
@@ -548,7 +548,7 @@
         <p class="eyebrow">2027. 03. 27 &nbsp;·&nbsp; Bo Yeong ♥ So Jeong<br /><span class="eyebrow-event">Wedding Lucky Draw Event</span></p>
         <!-- 신랑 · 꼬봉이 · 신부 일러스트 -->
         <img class="couple-illust" src="couple-illust.png" alt="정보영, 꼬봉이, 박소정 웨딩 일러스트" />
-        <h1>행운 당첨 쿠폰 스크래치 이벤트</h1>
+        <h1>행운 당첨 복권 스크래치 이벤트</h1>
         <div class="rule"></div>
         <p class="subtitle">
           <span class="subtitle-lead">귀한 발걸음으로 저희의 새로운 시작을<br />함께 축하해 주셔서 감사합니다!</span>
@@ -574,9 +574,9 @@
             <p class="entry-title">💌 참여 정보를 입력해 주세요!</p>
             <input id="guestName" type="text" placeholder="성함" maxlength="20" required />
             <input id="guestPhone" type="tel" inputmode="numeric" placeholder="휴대폰 번호 (예: 010-1234-5678)" maxlength="13" required />
-            <div class="entry-tip">*입력하신 성함과 번호로 경품이 발송될 예정이오니<br />신중히 작성 부탁드립니다. (중복 참여 불가)</div>
+            <div class="entry-tip">* 입력하신 성함과 번호로 경품이 발송될 예정이오니<br />신중히 작성 부탁드립니다. (중복 참여 불가)</div>
             <div class="entry-error" id="entryError"></div>
-            <button class="btn" id="startBtn" type="submit">복권 긁기 START! →</button>
+            <button class="btn" id="startBtn" type="submit">행운 당첨 복권 긁기 START</button>
             <button class="btn-recheck" id="recheckBtn" type="button">🎫 내 참여 결과 다시 보기</button>
           </form>
         </div>
@@ -596,8 +596,8 @@
       <div class="privacy-note-title">✅ 이벤트 유의사항 안내</div>
       <ul>
         <li>본 이벤트는 1인 1회(휴대폰 번호 기준)만 참여 가능하며, 부정한 방법이나 중복 참여 시 당첨이 취소될 수 있습니다.</li>
-        <li>당첨 경품은 예식일 기준 14일 이내에 기재해 주신 연락처로 순차 발송될 예정이며, 연락처 오기재로 인한 오발송·미수령 시 재발송이 어렵습니다.</li>
-        <li>경품은 사정에 따라 동등한 가치의 다른 상품으로 변경될 수 있으며, 현금 교환 및 타인 양도·환불은 불가합니다.</li>
+        <li>당첨 경품은 예식일 기준 14일 이내에 기재해 주신 연락처로 순차 발송될 예정이며, 연락처 오기재로 인한 오발송 · 미수령 시 재발송이 어렵습니다.</li>
+        <li>경품은 사정에 따라 동등한 가치의 다른 상품으로 변경될 수 있으며, 현금 교환 및 타인 양도 · 환불은 불가합니다.</li>
         <li>수집된 개인정보(성함, 연락처)는 경품 추첨 및 발송 목적 외에는 절대 사용하지 않으며, 경품 발송 완료 후 안전하게 일괄 파기될 예정입니다.</li>
       </ul>
     </div>
@@ -1129,13 +1129,13 @@
             saveLocalRecord(dupRec);
             showExistingResult(dupRec, true);
             startBtn.disabled = false;
-            startBtn.textContent = "복권 긁기 START! →";
+            startBtn.textContent = "행운 당첨 복권 긁기 START";
             return;
           }
           if (!data.ok) {
             showError(data.message || "참여 처리 중 오류가 발생했어요. 다시 시도해 주세요.");
             startBtn.disabled = false;
-            startBtn.textContent = "복권 긁기 START! →";
+            startBtn.textContent = "행운 당첨 복권 긁기 START";
             return;
           }
           rec = {
@@ -1149,7 +1149,7 @@
         } catch (_) {
           showError("일시적인 네트워크 오류예요. 잠시 후 다시 눌러 주세요.");
           startBtn.disabled = false;
-          startBtn.textContent = "복권 긁기 START! →";
+          startBtn.textContent = "행운 당첨 복권 긁기 START";
           return;
         }
       }
