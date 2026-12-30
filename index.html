@@ -244,10 +244,27 @@
     }
 
     .thank-you-illust {
-      width: 134px;
+      width: 112px;
       height: auto;
       display: block;
-      margin: 4px auto 6px;
+      margin: 2px auto 2px;
+    }
+
+    .scratch-box.is-lose .prize-layer {
+      padding: 20px 18px;
+      gap: 6px;
+    }
+
+    .scratch-box.is-lose .prize-title {
+      font-size: 20px;
+      line-height: 1.38;
+      margin-top: 2px;
+    }
+
+    .scratch-box.is-lose .prize-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      margin-top: 4px;
     }
 
     .prize-desc {
@@ -787,6 +804,7 @@
 
     function renderPrize(rec) {
       box.classList.toggle("is-win", rec.status === "win");
+      box.classList.toggle("is-lose", rec.status !== "win" && rec.status !== "sold_out");
       if (rec.status === "win") {
         prizeBadge.textContent = "CONGRATULATIONS";
         prizeEmoji.textContent = "🎉";
