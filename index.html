@@ -887,7 +887,7 @@
         prizeBadge.textContent = "축하합니다!";
         prizeEmoji.style.display = "";
         prizeEmoji.textContent = "🎉";
-        const prizeLabel = (rec.prize || CONFIG.PRIZE_NAME).replace(/\s*선물\s*당첨!?$/, "").replace(/\s*당첨!?$/, "");
+        const prizeLabel = (rec.prize || CONFIG.PRIZE_NAME).replace(/\s*선물\s*당첨!?$/, "").replace(/\s*당첨!?$/, "").replace(/\s*선물$/, "");
         prizeTitle.textContent = `${prizeLabel} 선물 당첨!`;
         prizeDesc.innerHTML = '<span class="prize-sub-note">경품은 기재해 주신 번호로 발송 드리겠습니다.</span><span class="prize-closing"><img class="card-birds" src="footer-birds.png" alt="" />다시 한번 감사드리며, 예쁘게 잘 살겠습니다.<br />항상 행운과 행복 가득하시길 바랍니다.</span><span class="card-sign">신랑 <span class="sign-name">정보영</span> <span class="sign-name">·</span> 신부 <span class="sign-name">박소정 드림.</span></span>';
       } else if (rec.status === "sold_out") {
@@ -1085,7 +1085,7 @@
       g.font = "110px sans-serif";
       g.fillText("🎉", 450, 395);
 
-      const ticketPrize = (currentRecord.prize || CONFIG.PRIZE_NAME).replace(/\s*선물\s*당첨!?$/, "").replace(/\s*당첨!?$/, "");
+      const ticketPrize = (currentRecord.prize || CONFIG.PRIZE_NAME).replace(/\s*선물\s*당첨!?$/, "").replace(/\s*당첨!?$/, "").replace(/\s*선물$/, "");
       g.fillStyle = "#6b1d2a";
       g.font = "700 38px 'Pretendard', sans-serif";
       g.fillText(`“${ticketPrize} 선물 당첨!”`, 450, 495);
