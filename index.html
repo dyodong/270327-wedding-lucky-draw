@@ -273,7 +273,7 @@
     input:focus { border-color: var(--burgundy); }
 
     .entry-tip {
-      font-size: 13px;
+      font-size: 11px;
       line-height: 1.5;
       color: var(--burgundy);
       background: var(--burgundy-soft);
@@ -387,7 +387,7 @@
       background: transparent;
       color: var(--burgundy);
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .privacy-note {
@@ -395,7 +395,7 @@
       border: 1px solid rgba(196, 163, 109, 0.34);
       border-radius: 16px;
       padding: 16px 18px;
-      font-size: 10.5px;
+      font-size: 12.5px;
       line-height: 1.72;
       color: #63554d;
       word-break: keep-all;
@@ -405,7 +405,7 @@
       font-weight: 700;
       color: var(--ink);
       margin-bottom: 8px;
-      font-size: 13.5px;
+      font-size: 15.5px;
       letter-spacing: -0.01em;
     }
     .privacy-note ul {
@@ -542,7 +542,7 @@
           <canvas id="scratchCanvas"></canvas>
 
           <form class="entry-gate" id="entryGate" autocomplete="off">
-            <p class="entry-title">💌 참여 정보를 입력해주세요.</p>
+            <p class="entry-title">💌 참여 정보를 입력해주세요!</p>
             <input id="guestName" type="text" placeholder="성함" maxlength="20" required />
             <input id="guestPhone" type="tel" inputmode="numeric" placeholder="휴대폰 번호 (예: 010-1234-5678)" maxlength="13" required />
             <div class="entry-tip">*입력하신 성함과 번호로 경품이 발송될 예정이오니<br />신중히 작성 부탁드립니다. (중복 참여 불가)</div>
@@ -551,7 +551,6 @@
             <button class="btn-recheck" id="recheckBtn" type="button">🎫 내 참여 결과 다시 보기</button>
           </form>
         </div>
-        <p class="hint" id="hintText">복권을 긁어주세요!</p>
       </div>
 
       <div class="notice" id="noticeBox"></div>
@@ -565,7 +564,7 @@
     </section>
 
     <div class="privacy-note">
-      <div class="privacy-note-title">📋 이벤트 유의사항 안내</div>
+      <div class="privacy-note-title">✅ 이벤트 유의사항 안내</div>
       <ul>
         <li>본 이벤트는 1인(휴대폰 번호 기준) 1회만 참여 가능하며, 부정한 방법이나 중복 참여 시 당첨이 취소될 수 있습니다.</li>
         <li>당첨 경품은 예식일 기준 14일 이내에 기재해 주신 연락처로 순차 발송될 예정이며, 연락처 오기재로 인한 오발송·미수령 시 재발송이 어렵습니다.</li>
@@ -766,28 +765,87 @@
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      // 진짜 복권 같은 메탈릭 금박 스크래치 포일
       const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, "#d7c3a8");
-      grad.addColorStop(0.5, "#eadbc5");
-      grad.addColorStop(1, "#cbb394");
+      grad.addColorStop(0, "#b8924f");
+      grad.addColorStop(0.18, "#e6ca89");
+      grad.addColorStop(0.36, "#f7e7b8");
+      grad.addColorStop(0.52, "#cfa75c");
+      grad.addColorStop(0.72, "#f3dfb0");
+      grad.addColorStop(0.88, "#d4ae66");
+      grad.addColorStop(1, "#ae8843");
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      ctx.fillStyle = "rgba(107, 29, 42, 0.08)";
-      for (let i = 0; i < 42; i++) {
+      // 대각선 헤어라인 스크래치 광택 + 은은한 금속 텍스처
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      for (let i = -rect.height; i < rect.width + rect.height; i += 14) {
+        ctx.strokeStyle = i % 28 === 0 ? "#fffbe6" : "#7e5a1d";
+        ctx.lineWidth = i % 28 === 0 ? 1.5 : 0.8;
         ctx.beginPath();
-        ctx.arc(Math.random() * rect.width, Math.random() * rect.height, Math.random() * 2.5 + 1, 0, Math.PI * 2);
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + rect.height * 0.65, rect.height);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 미세한 글리터 입자 + 4각 반짝이 스파클
+      for (let i = 0; i < 95; i++) {
+        const px = Math.random() * rect.width;
+        const py = Math.random() * rect.height;
+        const r = Math.random() * 1.9 + 0.5;
+        ctx.fillStyle = i % 3 === 0 ? "rgba(255, 253, 240, 0.72)" : "rgba(122, 86, 24, 0.18)";
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
         ctx.fill();
       }
+      function drawSparkle(cx, cy, s) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = "rgba(255, 253, 238, 0.92)";
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.quadraticCurveTo(0, 0, s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, s);
+        ctx.quadraticCurveTo(0, 0, -s, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -s);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+      drawSparkle(rect.width * 0.18, rect.height * 0.22, 9);
+      drawSparkle(rect.width * 0.82, rect.height * 0.20, 11);
+      drawSparkle(rect.width * 0.14, rect.height * 0.74, 7);
+      drawSparkle(rect.width * 0.86, rect.height * 0.72, 9);
+      drawSparkle(rect.width * 0.52, rect.height * 0.11, 6);
+      drawSparkle(rect.width * 0.31, rect.height * 0.36, 5);
+      drawSparkle(rect.width * 0.71, rect.height * 0.38, 6);
 
-      // 네잎클로버 실루엣 이미지 삽입
+      // 안쪽 미세 점선 테두리 (진짜 복권 카드 느낌)
       ctx.save();
-      ctx.translate(rect.width / 2 - 27, rect.height / 2 - 66);
-      ctx.scale(0.84, 0.84);
-      ctx.fillStyle = "rgba(47, 125, 71, 0.28)";
-      ctx.strokeStyle = "rgba(47, 125, 71, 0.55)";
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = "rgba(255, 252, 232, 0.55)";
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
+      ctx.restore();
+
+      // 큰 금박 엠보싱 네잎클로버
+      ctx.save();
+      ctx.translate(rect.width / 2 - 42, rect.height / 2 - 108);
+      ctx.scale(1.32, 1.32);
+      const cloverGrad = ctx.createLinearGradient(0, 0, 64, 64);
+      cloverGrad.addColorStop(0, "#fff2c2");
+      cloverGrad.addColorStop(0.45, "#e2b963");
+      cloverGrad.addColorStop(0.75, "#fff8db");
+      cloverGrad.addColorStop(1, "#a77c2e");
+      ctx.shadowColor = "rgba(104, 68, 12, 0.34)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
+      ctx.fillStyle = cloverGrad;
+      ctx.strokeStyle = "#8a621c";
+      ctx.lineWidth = 1.8;
       ctx.lineJoin = "round";
       const leaves = [
         "M32 32C25 22 18 14 25 9C30 5 33 10 32 18C31 10 34 5 39 9C46 14 39 22 32 32Z",
@@ -801,20 +859,25 @@
         ctx.stroke(path);
       });
       const stem = new Path2D("M31 36C29 45 26 53 22 59");
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.4;
       ctx.lineCap = "round";
       ctx.stroke(stem);
       ctx.restore();
 
-      ctx.fillStyle = "#6b1d2a";
-      ctx.font = "700 15px 'Pretendard', sans-serif";
+      // 폰트 +5pt 확대 (15 -> 20px, 11.5 -> 16.5px)
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 250, 232, 0.75)";
+      ctx.shadowBlur = 4;
+      ctx.fillStyle = "#5c1723";
+      ctx.font = "800 20px 'Pretendard', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("복권을 긁어주세요!", rect.width / 2, rect.height / 2 + 12);
+      ctx.fillText("복권을 긁어주세요!", rect.width / 2, rect.height / 2 + 26);
 
-      ctx.fillStyle = "rgba(107, 29, 42, 0.72)";
-      ctx.font = "400 11.5px 'Pretendard', sans-serif";
-      ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 34);
+      ctx.fillStyle = "rgba(92, 23, 35, 0.78)";
+      ctx.font = "600 16.5px 'Pretendard', sans-serif";
+      ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 56);
+      ctx.restore();
     }
 
     function openWinModal(rec) {
@@ -892,7 +955,7 @@
       canvas.style.transition = "opacity 0.35s ease";
       canvas.style.opacity = "0";
       setTimeout(() => { canvas.style.display = "none"; }, 360);
-      hintText.textContent = fromRecheck ? "이미 참여하신 번호의 결과입니다." : "참여가 완료되었습니다.";
+      if (hintText) hintText.textContent = fromRecheck ? "이미 참여하신 번호의 결과입니다." : "참여가 완료되었습니다.";
 
       if (currentRecord.status === "win") {
         saveTicketBtn.classList.add("show");
@@ -1060,7 +1123,7 @@
       renderPrize(rec);
       paintFoil();
       entryGate.classList.add("hidden");
-      hintText.textContent = "복권을 긁어주세요!";
+      if (hintText) hintText.textContent = "복권을 긁어주세요!";
     });
 
     if (isDemo) document.getElementById("demoBadge").style.display = "inline-block";
