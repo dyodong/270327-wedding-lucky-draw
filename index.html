@@ -216,11 +216,18 @@
       word-break: keep-all;
     }
 
+    .thank-you-illust {
+      width: 112px;
+      height: auto;
+      display: block;
+      margin: 4px auto 6px;
+    }
+
     .prize-desc {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.78;
       color: var(--ink);
-      margin: 0;
+      margin: 8px 0 0;
       word-break: keep-all;
     }
 
@@ -752,9 +759,9 @@
         prizeDesc.textContent = "귀한 걸음 해 주셔서 진심으로 감사합니다.";
       } else {
         prizeBadge.textContent = "THANK YOU";
-        prizeEmoji.textContent = "🍀";
-        prizeTitle.textContent = "아쉽지만 다음 기회에!";
-        prizeDesc.textContent = "오늘 함께해 주셔서 진심으로 감사합니다. 행복 가득하세요 ♥";
+        prizeEmoji.innerHTML = '<img class="thank-you-illust" src="thank-you-illust.png" alt="감사한 마음을 담은 꽃다발과 강아지 일러스트" />';
+        prizeTitle.textContent = "아쉽지만 경품 대신 감사한 마음을 듬뿍 전합니다!";
+        prizeDesc.innerHTML = "축하해주셔서 진심으로 감사드립니다.<br />행복 가득하세요! ♥";
       }
     }
 
@@ -962,7 +969,8 @@
         showNotice(`${currentRecord.name} 님 (${currentRecord.phone}) · 당첨 상품은 기재해주신 번호로 일괄 발송 예정입니다.`);
         if (!fromRecheck) setTimeout(() => openWinModal(currentRecord), 320);
       } else {
-        showNotice(`${currentRecord.name} 님 · 오늘 함께해 주셔서 진심으로 감사드립니다 💐`);
+        noticeBox.classList.remove("show");
+        noticeBox.textContent = "";
       }
     }
 
@@ -1031,7 +1039,7 @@
     recheckBtn.addEventListener("click", () => {
       if (!currentRecord) return;
       entryGate.classList.add("hidden");
-      playerBadge.textContent = `${currentRecord.name} 님`;
+      playerBadge.textContent = `${currentRecord.name}(${(currentRecord.phone || "").slice(-4)}) 님`;
       playerBadge.classList.add("show");
       renderPrize(currentRecord);
       revealAll(true);
@@ -1118,7 +1126,7 @@
       }
 
       currentRecord = rec;
-      playerBadge.textContent = `${name} 님`;
+      playerBadge.textContent = `${name}(${(rec.phone || "").slice(-4)}) 님`;
       playerBadge.classList.add("show");
       renderPrize(rec);
       paintFoil();
@@ -1158,7 +1166,7 @@
       if (lastPhone && localAll[lastPhone]) {
         currentRecord = localAll[lastPhone];
         entryGate.classList.add("hidden");
-        playerBadge.textContent = `${currentRecord.name} 님`;
+        playerBadge.textContent = `${currentRecord.name}(${(currentRecord.phone || "").slice(-4)}) 님`;
         playerBadge.classList.add("show");
         renderPrize(currentRecord);
         revealAll(true);
