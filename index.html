@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>보영 ♥ 소정 · 행운 당첨 쿠폰</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
       --bg: #f6f1e8;
@@ -29,7 +27,7 @@
       min-height: 100%;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     body {
@@ -79,7 +77,7 @@
     }
 
     .eyebrow {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 11px;
       letter-spacing: 0.08em;
       line-height: 1.55;
@@ -89,16 +87,16 @@
     }
 
     h1 {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 25px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--burgundy);
       margin: 0 0 8px;
       letter-spacing: 0.02em;
     }
 
     .quote {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 12.5px;
       color: var(--burgundy);
       font-weight: 500;
@@ -114,7 +112,7 @@
     }
 
     .subtitle {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 13px;
       line-height: 1.65;
       color: var(--muted);
@@ -190,9 +188,9 @@
     }
 
     .prize-title {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 21px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--burgundy);
       margin: 0;
       word-break: keep-all;
@@ -233,7 +231,7 @@
     }
 
     .entry-title {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 14.5px;
       font-weight: 600;
       color: var(--burgundy);
@@ -431,9 +429,9 @@
     }
     .win-modal-emoji { font-size: 40px; margin-bottom: 6px; }
     .win-modal-title {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 18.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--burgundy);
       line-height: 1.4;
       white-space: pre-line;
@@ -449,7 +447,7 @@
       word-break: keep-all;
     }
     .win-modal-sign {
-      font-family: "Noto Serif KR", Georgia, serif;
+      font-family: "Pretendard", sans-serif;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--muted);
@@ -671,13 +669,13 @@
       }
 
       ctx.fillStyle = "#6b1d2a";
-      ctx.font = "600 17px 'Noto Serif KR', serif";
+      ctx.font = "600 17px 'Pretendard', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("손가락으로 살살 긁어보세요", rect.width / 2, rect.height / 2 - 10);
 
       ctx.fillStyle = "rgba(107, 29, 42, 0.72)";
-      ctx.font = "400 12px 'Noto Sans KR', sans-serif";
+      ctx.font = "400 12px 'Pretendard', sans-serif";
       ctx.fillText("SCRATCH TO REVEAL", rect.width / 2, rect.height / 2 + 16);
     }
 
@@ -707,35 +705,35 @@
 
       g.textAlign = "center";
       g.fillStyle = "#7a6c66";
-      g.font = "600 24px 'Noto Serif KR', serif";
+      g.font = "600 22px 'Pretendard', sans-serif";
       g.fillText("2027. 03. 27 · Bo Yeong ♥ So Jeong", 450, 152);
-      g.font = "500 18px 'Noto Serif KR', serif";
+      g.font = "500 18px 'Pretendard', sans-serif";
       g.fillText("Wedding Lucky Draw Event", 450, 182);
 
       g.fillStyle = "#6b1d2a";
-      g.font = "700 46px 'Noto Serif KR', serif";
+      g.font = "700 46px 'Pretendard', sans-serif";
       g.fillText("행운 당첨 쿠폰", 450, 235);
 
       g.font = "110px sans-serif";
       g.fillText("🎉", 450, 395);
 
       g.fillStyle = "#6b1d2a";
-      g.font = "700 40px 'Noto Serif KR', serif";
+      g.font = "700 40px 'Pretendard', sans-serif";
       g.fillText(currentRecord.prize || CONFIG.PRIZE_NAME, 450, 495);
 
       g.fillStyle = "#7a6c66";
-      g.font = "600 28px 'Noto Sans KR', sans-serif";
+      g.font = "600 28px 'Pretendard', sans-serif";
       g.fillText(`${currentRecord.name} 님 (${currentRecord.phone})`, 450, 565);
 
       g.fillStyle = "#2e2926";
-      g.font = "500 25px 'Noto Sans KR', sans-serif";
+      g.font = "500 25px 'Pretendard', sans-serif";
       g.fillText("당첨되신 상품은 예식일 기준 14일 이내에", 450, 680);
       g.fillText("기재하신 연락처로 순차 발송 예정입니다.", 450, 725);
       g.fillText("다시 한번 귀한 걸음 해주시어 감사합니다!", 450, 790);
       g.fillText("예쁘게 잘 살겠습니다. :)", 450, 835);
 
       g.fillStyle = "#6b1d2a";
-      g.font = "600 26px 'Noto Serif KR', serif";
+      g.font = "600 26px 'Pretendard', sans-serif";
       g.fillText("- 신랑 정보영, 신부 박소정 드림 -", 450, 930);
 
       const a = document.createElement("a");
