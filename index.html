@@ -164,6 +164,15 @@
     }
     .player-badge.show { display: block; }
 
+    .dup-note {
+      display: none;
+      margin: 6px auto 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    .dup-note.show { display: block; }
+
     /* Scratch Ticket Area */
     .scratch-zone {
       margin-top: 10px;
@@ -541,6 +550,7 @@
         </p>
         <div id="demoBadge" class="demo-pill" style="display:none;">미리보기 모드 (구글 시트 URL 연결 전)</div>
         <div id="playerBadge" class="player-badge"></div>
+        <div id="dupNote" class="dup-note">이미 참여한 사람입니다.</div>
       </div>
 
       <div class="scratch-zone">
@@ -630,6 +640,7 @@
     const startBtn = document.getElementById("startBtn");
     const recheckBtn = document.getElementById("recheckBtn");
     const playerBadge = document.getElementById("playerBadge");
+    const dupNote = document.getElementById("dupNote");
     const prizeBadge = document.getElementById("prizeBadge");
     const prizeEmoji = document.getElementById("prizeEmoji");
     const prizeTitle = document.getElementById("prizeTitle");
@@ -1044,13 +1055,21 @@
       if (e.target === winModal) winModal.classList.remove("open");
     });
 
+    function showExistingResult(rec, showDup = false) {
+      currentRecord = rec;
+      const digits = String(rec.phoneNorm || rec.phone || "").replace(/\D/g, "");
+      const last4 = digits.slice(-4);
+      entryGate.classList.add("hidden");
+      playerBadge.textContent = last4 ? `${rec.name}(${last4}) 님` : `${rec.name} 님`;
+      playerBadge.classList.add("show");
+      if (dupNote) dupNote.classList.toggle("show", Boolean(showDup));
+      renderPrize(rec);
+      revealAll(true);
+    }
+
     recheckBtn.addEventListener("click", () => {
       if (!currentRecord) return;
-      entryGate.classList.add("hidden");
-      playerBadge.textContent = `${currentRecord.name}(${(currentRecord.phone || "").slice(-4)}) 님`;
-      playerBadge.classList.add("show");
-      renderPrize(currentRecord);
-      revealAll(true);
+      showExistingResult(currentRecord, true);
     });
 
     entryGate.addEventListener("submit", async (e) => {
@@ -1064,13 +1083,10 @@
         return showError("올바른 휴대폰 번호(10~11자리)를 입력해 주세요.");
       }
 
-      // 1차 중복 체크 (현재 기기 저장 내역)
+      // 1차 중복 체크 (현재 기기 저장 내역) → 바로 기존 결과 화면 표시
       const localAll = loadLocalRecords();
       if (localAll[phoneDigits]) {
-        currentRecord = localAll[phoneDigits];
-        const label = currentRecord.status === "win" ? (currentRecord.prize || CONFIG.PRIZE_NAME) : "참여 완료";
-        showError(`이미 참여하신 번호예요! (${currentRecord.name} 님 · ${label})`);
-        recheckBtn.classList.add("show");
+        showExistingResult(localAll[phoneDigits], true);
         return;
       }
 
@@ -1096,17 +1112,15 @@
           });
           const data = await res.json();
           if (data.duplicate) {
-            currentRecord = {
+            const dupRec = {
               name: data.name || name,
               phone: phoneFormatted,
               phoneNorm: phoneDigits,
               status: data.status || "lose",
               prize: data.prize || CONFIG.PRIZE_NAME,
             };
-            saveLocalRecord(currentRecord);
-            const label = currentRecord.status === "win" ? (currentRecord.prize || CONFIG.PRIZE_NAME) : "참여 완료";
-            showError(`이미 참여하신 번호예요! (${currentRecord.name} 님 · ${label})`);
-            recheckBtn.classList.add("show");
+            saveLocalRecord(dupRec);
+            showExistingResult(dupRec, true);
             startBtn.disabled = false;
             startBtn.textContent = "복권 긁기 START! →";
             return;
