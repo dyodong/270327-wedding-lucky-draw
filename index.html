@@ -1215,8 +1215,17 @@
 
     phoneInput.addEventListener("input", () => {
       phoneInput.value = formatPhone(phoneInput.value);
-      entryError.classList.remove("show");
       recheckBtn.classList.remove("show");
+      const digits = normalizePhone(phoneInput.value);
+      const invalidPrefix = digits.length > 0 && (
+        (digits.length < 3 && !"010".startsWith(digits)) ||
+        (digits.length >= 3 && !digits.startsWith("010"))
+      );
+      if (invalidPrefix) {
+        showError("*다시 한번 전화번호를 확인 해주세요");
+      } else {
+        entryError.classList.remove("show");
+      }
     });
     nameInput.addEventListener("input", () => {
       entryError.classList.remove("show");
@@ -1256,8 +1265,8 @@
       const phoneFormatted = formatPhone(phoneDigits);
 
       if (!name) return showError("성함을 입력해 주세요.");
-      if (phoneDigits.length < 10 || phoneDigits.length > 11 || !phoneDigits.startsWith("01")) {
-        return showError("올바른 휴대폰 번호(10~11자리)를 입력해 주세요.");
+      if (!phoneDigits.startsWith("010") || phoneDigits.length !== 11) {
+        return showError("*다시 한번 전화번호를 확인 해주세요");
       }
 
       // 1차 중복 체크 (현재 기기 저장 내역) → 바로 기존 결과 화면 표시
