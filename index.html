@@ -1154,8 +1154,10 @@
 
     function scratchAt(x, y) {
       ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "#000";
       ctx.beginPath();
-      ctx.arc(x, y, 26, 0, Math.PI * 2);
+      ctx.arc(x, y, 34, 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -1168,7 +1170,7 @@
         total++;
         if (img[i] < 128) cleared++;
       }
-      if (total > 0 && cleared / total > 0.25) revealAll(false);
+      if (total > 0 && cleared / total > 0.13) revealAll(false);
     }
 
     canvas.addEventListener("pointerdown", (e) => {
