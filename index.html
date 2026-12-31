@@ -613,7 +613,7 @@
     .win-modal-card {
       width: 100%;
       max-width: 350px;
-      min-height: 280px;
+      min-height: 324px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -907,7 +907,8 @@
         prizeDesc.textContent = "귀한 걸음해 주셔서 진심으로 감사합니다.";
       } else {
         prizeBadge.textContent = "THANK YOU";
-        prizeEmoji.style.display = "none";
+        prizeEmoji.style.display = "";
+        prizeEmoji.textContent = "💌";
         prizeTitle.innerHTML = "아쉽지만 경품 대신<br />감사한 마음을 듬뿍 전합니다.";
         prizeDesc.innerHTML = '<span class="prize-closing"><img class="card-birds" src="footer-birds.png" alt="" />다시 한번 감사드리며, 예쁘게 잘 살겠습니다.<br />항상 행운과 행복 가득하시길 바랍니다.</span><span class="card-sign">신랑 <span class="sign-name">정보영</span> <span class="sign-name">·</span> 신부 <span class="sign-name">박소정 드림.</span></span>';
       }
