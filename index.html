@@ -180,6 +180,41 @@
       z-index: 1;
     }
 
+    .prize-lineup {
+      margin: 12px auto 0;
+      max-width: 310px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(201, 157, 78, 0.42);
+      background: linear-gradient(180deg, rgba(255, 251, 240, 0.92), rgba(252, 243, 222, 0.72));
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .prize-lineup-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      padding: 2px 0;
+      white-space: nowrap;
+    }
+    .prize-lineup-row + .prize-lineup-row {
+      border-top: 1px dashed rgba(201, 157, 78, 0.25);
+    }
+    .prize-lineup-rank {
+      font-weight: 700;
+      color: var(--burgundy);
+      flex-shrink: 0;
+    }
+    .prize-lineup-name {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
     .scratch-box {
       position: relative;
       width: 100%;
@@ -699,6 +734,20 @@
           감사의 마음으로 작은 보답을 준비했습니다.<br />
           지금 바로 당첨 스크래치를 긁어 보세요!
         </p>
+        <div class="prize-lineup" aria-label="경품 안내">
+          <div class="prize-lineup-row">
+            <span class="prize-lineup-rank">🥇 1등</span>
+            <span class="prize-lineup-name">배달의민족 상품권 50,000원권</span>
+          </div>
+          <div class="prize-lineup-row">
+            <span class="prize-lineup-rank">🥈 2등</span>
+            <span class="prize-lineup-name">배달의민족 상품권 10,000원권</span>
+          </div>
+          <div class="prize-lineup-row">
+            <span class="prize-lineup-rank">🥉 3등</span>
+            <span class="prize-lineup-name">투썸플레이스 금액권 5,000원권</span>
+          </div>
+        </div>
         <div id="demoBadge" class="demo-pill" style="display:none;">미리보기 모드 (구글 시트 URL 연결 전)</div>
         <div id="playerBadge" class="player-badge"></div>
         <div id="dupNote" class="dup-note">이미 참여해 주셨습니다.</div>
